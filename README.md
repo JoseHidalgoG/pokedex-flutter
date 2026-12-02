@@ -166,6 +166,31 @@ En la última validación realizada durante el desarrollo se obtuvieron los sigu
 
 Las pruebas incluyen validaciones de sincronización, proveedores, presentación del catálogo, paginación, navegación y coordinación de sincronizaciones.
 
+### Pruebas de integración
+
+Las pruebas de `integration_test/` arrancan la app completa en un emulador Android: la misma `MainApp`, los mismos repositorios (`appRepositoryOverrides` de `main.dart`) y una base Drift real en el dispositivo. Tres cosas cambian para simular el modo avión sin tocar el emulador:
+
+- la conectividad responde «sin red», así que el banner llega a «Sin conexión» por la misma detección que en el teléfono;
+- el cliente HTTP de PokeAPI rechaza cada petición y la anota; al final, cada prueba comprueba que la lista está vacía;
+- las imágenes usan una caché en memoria cuya descarga también falla.
+
+Cada prueba usa su propia base, `pokedex_integration.sqlite`, separada de `pokedex.sqlite`. Antes de empezar la vacía y guarda lo que dejaría una sincronización de hace un momento: un catálogo completo de 60 Pokémon (la primera generación hasta Poliwag) y la tabla de tipos. Así ninguna tarea de arranque tiene nada que descargar. Para reiniciar, cierra la app y la base, y las vuelve a abrir desde el disco.
+
+| Archivo | Escenario | Qué comprueba |
+|---|---|---|
+| `offline_restart_test.dart` | PA-04 | Sin red se marcan Bulbasaur y Pikachu, se busca «char» y se eligen inglés y tema oscuro. Tras reiniciar: la app abre en inglés y en oscuro, el banner dice «Offline», la búsqueda sigue escrita y filtra, Favoritos muestra a los dos y el detalle de Pikachu, guardado antes, muestra «Local data from …». |
+| `favorites_offline_test.dart` | PA-06 | Sin red se marcan Bulbasaur, Charmander y Pikachu en el catálogo. Charmander se desmarca en Favoritos y Pikachu desde su detalle; Favoritos se actualiza sin recargar. Tras reiniciar solo queda Bulbasaur. |
+
+Las pruebas comprueban qué Pokémon aparecen en Favoritos, no su orden.
+
+Para ejecutarlas, con el emulador encendido:
+
+```bash
+flutter test integration_test -d emulator-5554
+```
+
+**Solo en el emulador, nunca en el teléfono de la demostración.** `flutter test integration_test` desinstala la app al terminar (la opción `--uninstall` está activa por defecto), y la APK de prueba tiene el mismo `applicationId` que la app. En el teléfono borraría el catálogo, las imágenes guardadas y los favoritos. Por eso el comando lleva siempre `-d` con el id del emulador que muestra `flutter devices`. Al terminar, el emulador queda sin la app: es el estado limpio que piden PA-01, PA-09 y PA-15, y `flutter run` la vuelve a instalar.
+
 ## Pruebas manuales de funcionamiento offline
 
 Se comprobó el siguiente escenario en un dispositivo Android:
