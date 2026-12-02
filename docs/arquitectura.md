@@ -67,11 +67,20 @@ lib/
     trivia/
       data/        tablas trivia_results, trivia_answers y achievements
   l10n/            textos en ARB (español e inglés) y AppLocalizations generado
+
+integration_test/
+  offline_restart_test.dart    PA-04: reinicio sin red con idioma, tema, búsqueda,
+                               favoritos y un detalle guardado
+  favorites_offline_test.dart  PA-06: favoritos sin red desde la lista, Favoritos
+                               y el detalle, y después de reiniciar
+  support/         la app sin red (base propia, conectividad en modo avión, clientes
+                   HTTP que rechazan y registran), los datos guardados, las acciones
+                   sobre las pantallas y las esperas
 ```
 
 ## Capas y componentes
 
-La interfaz nunca habla con la red. Lee `Stream`s que salen de `CatalogDao` y `PokemonDetailDao`. Tres servicios de sincronización tocan GraphQL, todos a través de `CatalogRemoteDataSource`, y escriben en la base: `CatalogSyncService` (pasada completa y lo visible), `CatalogRestorationService` (huellas y restauración) y `PokemonDetailSyncService` (detalle y tabla de tipos). `SyncScheduler` decide cuándo corre cada uno. `LoggingLink` registra en consola cada consulta con sus variables y su duración, y `CallBudgetLink` la cuenta antes de que salga a PokeAPI. En debug y profile, el cliente HTTP de `HttpLink` es `SimulatedOutageHttpClient`, que responde 503 sin salir a la red mientras la caída está simulada. `main.dart` une `presentation` con `data` sobrescribiendo `catalogRepositoryProvider`, `pokemonDetailRepositoryProvider` y `pokemonImageRepositoryProvider`.
+La interfaz nunca habla con la red. Lee `Stream`s que salen de `CatalogDao` y `PokemonDetailDao`. Tres servicios de sincronización tocan GraphQL, todos a través de `CatalogRemoteDataSource`, y escriben en la base: `CatalogSyncService` (pasada completa y lo visible), `CatalogRestorationService` (huellas y restauración) y `PokemonDetailSyncService` (detalle y tabla de tipos). `SyncScheduler` decide cuándo corre cada uno. `LoggingLink` registra en consola cada consulta con sus variables y su duración, y `CallBudgetLink` la cuenta antes de que salga a PokeAPI. En debug y profile, el cliente HTTP de `HttpLink` es `SimulatedOutageHttpClient`, que responde 503 sin salir a la red mientras la caída está simulada. `main.dart` une `presentation` con `data` sobrescribiendo `catalogRepositoryProvider`, `pokemonDetailRepositoryProvider` y `pokemonImageRepositoryProvider`; esa lista, `appRepositoryOverrides`, es la misma que usan las pruebas de integración, que además cambian la base, la conectividad y los clientes HTTP.
 
 Las imágenes no pasan por la base. `PokemonCachedImage` y `DetailArtwork` las leen de `PokemonImageCache`, el gestor propio de `core/images` (ADR-0007). `CachedPokemonImageRepository` usa la base solo para saber las URLs del catálogo, y desde Ajustes guarda todas las imágenes, mide su espacio o las borra.
 
