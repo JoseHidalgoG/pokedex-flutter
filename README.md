@@ -191,6 +191,10 @@ flutter test integration_test -d emulator-5554
 
 **Solo en el emulador, nunca en el teléfono de la demostración.** `flutter test integration_test` desinstala la app al terminar (la opción `--uninstall` está activa por defecto), y la APK de prueba tiene el mismo `applicationId` que la app. En el teléfono borraría el catálogo, las imágenes guardadas y los favoritos. Por eso el comando lleva siempre `-d` con el id del emulador que muestra `flutter devices`. Al terminar, el emulador queda sin la app: es el estado limpio que piden PA-01, PA-09 y PA-15, y `flutter run` la vuelve a instalar.
 
+### Rendimiento
+
+El perfil en modo profile está en [docs/rendimiento.md](docs/rendimiento.md). Se midió en el teléfono de la demostración (Galaxy S23 Ultra a 60 Hz): se desplazó la lista, se cambió de página y se abrieron detalles mientras corría una pasada completa y mientras se guardaban las 1025 imágenes. Durante las pasadas ningún fotograma pasó de 16,7 ms, y el isolate de la interfaz no ejecutó SQLite. Los pocos fotogramas lentos vienen de abrir y cerrar el detalle, y aparecen igual sin sincronización. El documento incluye las tablas, los gráficos, las capturas de DevTools y los pasos para repetir la medición.
+
 ## Pruebas manuales de funcionamiento offline
 
 Se comprobó el siguiente escenario en un dispositivo Android:
