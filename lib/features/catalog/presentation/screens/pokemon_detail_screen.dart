@@ -5,9 +5,11 @@ import 'package:pokedex_flutter/features/catalog/domain/entities/pokemon.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/providers/pokemon_detail_providers.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/texts/detail_texts.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/texts/pokemon_texts.dart';
+import 'package:pokedex_flutter/features/catalog/presentation/theme/detail_color_scheme.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/widgets/detail/detail_evolutions_tab.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/widgets/detail/detail_header.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/widgets/detail/detail_info_tab.dart';
+import 'package:pokedex_flutter/features/catalog/presentation/widgets/detail/detail_layout.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/widgets/detail/detail_matchups_tab.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/widgets/detail/detail_moves_tab.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/widgets/detail/detail_stats_tab.dart';
@@ -94,46 +96,36 @@ class _PokemonDetailScreenState extends ConsumerState<PokemonDetailScreen> {
     final detail = detailState.value;
     final pokemon = detail?.pokemon ?? _selectedForm;
 
-    return DefaultTabController(
-      length: 5,
-      child: Scaffold(
-        appBar: AppBar(
-          actions: [
-            IconButton(
-              tooltip: _showsShiny
-                  ? l10n.detailShowNormal
-                  : l10n.detailShowShiny,
-              isSelected: _showsShiny,
-              icon: const Icon(Icons.auto_awesome_outlined),
-              selectedIcon: const Icon(Icons.auto_awesome),
-              onPressed: _toggleShiny,
-            ),
-            FavoriteButton(pokemonId: pokemon.id),
-            Builder(
-              builder: (buttonContext) => IconButton(
-                tooltip: l10n.detailShare,
-                icon: const Icon(Icons.share_outlined),
-                onPressed: () =>
-                    _share(buttonContext, pokemon, detail?.baseStatTotal),
+    return AnimatedTheme(
+      data: detailThemeOf(Theme.of(context), pokemon.typeNames),
+      child: DefaultTabController(
+        length: 5,
+        child: Scaffold(
+          appBar: AppBar(
+            actions: [
+              IconButton(
+                tooltip: _showsShiny
+                    ? l10n.detailShowNormal
+                    : l10n.detailShowShiny,
+                isSelected: _showsShiny,
+                icon: const Icon(Icons.auto_awesome_outlined),
+                selectedIcon: const Icon(Icons.auto_awesome),
+                onPressed: _toggleShiny,
               ),
-            ),
-          ],
-        ),
-        body: NestedScrollView(
-          headerSliverBuilder: (context, innerBoxIsScrolled) => [
-            SliverToBoxAdapter(
-              child: DetailHeader(
-                pokemon: pokemon,
-                freshness: freshness,
-                showsShiny: _showsShiny,
-                onShinyUnavailable: _showShinyUnavailable,
+              FavoriteButton(pokemonId: pokemon.id),
+              Builder(
+                builder: (buttonContext) => IconButton(
+                  tooltip: l10n.detailShare,
+                  icon: const Icon(Icons.share_outlined),
+                  onPressed: () =>
+                      _share(buttonContext, pokemon, detail?.baseStatTotal),
+                ),
               ),
-            ),
-          ],
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              TabBar(
+            ],
+          ),
+          body: LayoutBuilder(
+            builder: (context, constraints) {
+              final tabBar = TabBar(
                 isScrollable: true,
                 tabAlignment: TabAlignment.start,
                 tabs: [
@@ -143,38 +135,80 @@ class _PokemonDetailScreenState extends ConsumerState<PokemonDetailScreen> {
                   Tab(text: l10n.detailTabMoves),
                   Tab(text: l10n.detailTabMatchups),
                 ],
-              ),
-              Expanded(
-                child: TabBarView(
+              );
+              final tabs = Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  tabBar,
+                  Expanded(
+                    child: TabBarView(
+                      children: [
+                        DetailInfoTab(
+                          detailState: detailState,
+                          forms: forms,
+                          selectedFormId: shownId,
+                          onFormSelected: _selectForm,
+                          onRefresh: _refresh,
+                        ),
+                        DetailStatsTab(
+                          detailState: detailState,
+                          onRefresh: _refresh,
+                        ),
+                        DetailEvolutionsTab(
+                          detailState: detailState,
+                          onRefresh: _refresh,
+                        ),
+                        DetailMovesTab(
+                          detailState: detailState,
+                          onRefresh: _refresh,
+                        ),
+                        DetailMatchupsTab(
+                          typeNames: pokemon.typeNames,
+                          typeEfficacyState: ref.watch(typeEfficacyProvider),
+                          onRefresh: _refresh,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+
+              if (showsDetailInTwoPanes(constraints.maxWidth)) {
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    DetailInfoTab(
-                      detailState: detailState,
-                      forms: forms,
-                      selectedFormId: shownId,
-                      onFormSelected: _selectForm,
-                      onRefresh: _refresh,
+                    SizedBox(
+                      width: detailSidePanelWidth,
+                      child: DetailSidePanel(
+                        pokemon: pokemon,
+                        freshness: freshness,
+                        showsShiny: _showsShiny,
+                        onShinyUnavailable: _showShinyUnavailable,
+                      ),
                     ),
-                    DetailStatsTab(
-                      detailState: detailState,
-                      onRefresh: _refresh,
-                    ),
-                    DetailEvolutionsTab(
-                      detailState: detailState,
-                      onRefresh: _refresh,
-                    ),
-                    DetailMovesTab(
-                      detailState: detailState,
-                      onRefresh: _refresh,
-                    ),
-                    DetailMatchupsTab(
-                      typeNames: pokemon.typeNames,
-                      typeEfficacyState: ref.watch(typeEfficacyProvider),
-                      onRefresh: _refresh,
-                    ),
+                    const VerticalDivider(width: 1),
+                    Expanded(child: tabs),
                   ],
+                );
+              }
+
+              return NestedScrollView(
+                headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                  SliverToBoxAdapter(
+                    child: DetailHeader(
+                      pokemon: pokemon,
+                      freshness: freshness,
+                      showsShiny: _showsShiny,
+                      onShinyUnavailable: _showShinyUnavailable,
+                    ),
+                  ),
+                ],
+                body: MinimumHeightBox(
+                  minHeight: tabBar.preferredSize.height,
+                  child: tabs,
                 ),
-              ),
-            ],
+              );
+            },
           ),
         ),
       ),

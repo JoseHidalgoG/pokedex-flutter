@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 
 import 'package:pokedex_flutter/core/sync/sync_providers.dart';
 import 'package:pokedex_flutter/features/connectivity/presentation/connectivity_banner.dart';
@@ -12,22 +13,21 @@ import 'package:pokedex_flutter/l10n/generated/app_localizations.dart';
 import 'package:pokedex_flutter/features/settings/presentation/providers/settings_providers.dart';
 import 'package:pokedex_flutter/features/navigation/presentation/screens/main_navigation_screen.dart';
 
+final appRepositoryOverrides = <Override>[
+  catalogRepositoryProvider.overrideWith(
+    (ref) => ref.watch(offlineFirstCatalogRepositoryProvider),
+  ),
+  pokemonDetailRepositoryProvider.overrideWith(
+    (ref) => ref.watch(offlineFirstPokemonDetailRepositoryProvider),
+  ),
+  pokemonImageRepositoryProvider.overrideWith(
+    (ref) => ref.watch(cachedPokemonImageRepositoryProvider),
+  ),
+];
+
 void main() {
   runApp(
-    ProviderScope(
-      overrides: [
-        catalogRepositoryProvider.overrideWith(
-          (ref) => ref.watch(offlineFirstCatalogRepositoryProvider),
-        ),
-        pokemonDetailRepositoryProvider.overrideWith(
-          (ref) => ref.watch(offlineFirstPokemonDetailRepositoryProvider),
-        ),
-        pokemonImageRepositoryProvider.overrideWith(
-          (ref) => ref.watch(cachedPokemonImageRepositoryProvider),
-        ),
-      ],
-      child: const MainApp(),
-    ),
+    ProviderScope(overrides: appRepositoryOverrides, child: const MainApp()),
   );
 }
 
