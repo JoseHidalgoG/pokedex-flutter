@@ -11,7 +11,6 @@
   "favoritesLoadError": "No se pudieron consultar los favoritos.",
   "favoriteUpdateError": "No se pudo actualizar el favorito",
   "favoriteLoadError": "Error al cargar favorito",
-
   "settingsTitle": "Ajustes",
   "languageTitle": "Idioma",
   "languageDescription": "Selecciona el idioma de la aplicación",
@@ -24,7 +23,6 @@
   "darkTheme": "Oscuro",
   "languageChangeError": "No se pudo cambiar el idioma",
   "themeChangeError": "No se pudo cambiar el tema",
-
   "catalogSyncOfflineError": "Sin conexión: se muestran los Pokémon guardados.",
   "catalogSyncError": "No se pudo sincronizar el catálogo. Inténtalo nuevamente.",
   "previousPage": "Página anterior",
@@ -37,7 +35,6 @@
   "retry": "Reintentar",
   "catalogSyncing": "Sincronizando...",
   "syncCatalog": "Sincronizar catálogo",
-
   "pokemonTypeNormal": "Normal",
   "pokemonTypeFire": "Fuego",
   "pokemonTypeWater": "Agua",
@@ -56,7 +53,6 @@
   "pokemonTypeDark": "Siniestro",
   "pokemonTypeSteel": "Acero",
   "pokemonTypeFairy": "Hada",
-
   "bannerNoPreviousSync": "Sin sincronizaciones anteriores",
   "bannerLastSync": "Última sync: {date}",
   "@bannerLastSync": {
@@ -98,13 +94,11 @@
   },
   "bannerSyncFailedOffline": "No se pudo sincronizar · Sin conexión",
   "bannerSyncFailedLocal": "No se pudo sincronizar · Se conservan los datos locales",
-
   "navigationCatalog": "Catálogo",
   "navigationFavorites": "Favoritos",
   "navigationTrivia": "Trivia",
   "navigationSettings": "Ajustes",
   "triviaComingSoon": "Próximamente",
-
   "detailTabInfo": "Información",
   "detailTabStats": "Estadísticas",
   "detailTabEvolutions": "Evoluciones",
@@ -267,12 +261,10 @@
   "statSpecialAttack": "At. esp.",
   "statSpecialDefense": "Def. esp.",
   "statSpeed": "Velocidad",
-
   "moveMethodLevelUp": "Nivel",
   "moveMethodMachine": "MT",
   "moveMethodTutor": "Tutor",
   "moveMethodEgg": "Huevo",
-
   "eggGroupMonster": "Monstruo",
   "eggGroupWater1": "Agua 1",
   "eggGroupWater2": "Agua 2",
@@ -288,7 +280,6 @@
   "eggGroupDitto": "Ditto",
   "eggGroupDragon": "Dragón",
   "eggGroupUndiscovered": "Desconocido",
-
   "evolutionLevel": "Nivel {level}",
   "@evolutionLevel": {
     "placeholders": {
@@ -320,13 +311,11 @@
   "timeOfDayDay": "De día",
   "timeOfDayNight": "De noche",
   "timeOfDayDusk": "Al anochecer",
-
   "matchupQuadrupleWeakness": "Muy débil · ×4",
   "matchupWeakness": "Débil · ×2",
   "matchupResistance": "Resiste · ×0,5",
   "matchupDoubleResistance": "Resiste mucho · ×0,25",
   "matchupImmunity": "Inmune · ×0",
-
   "imagesTitle": "Imágenes",
   "imagesSavedSize": "Imágenes guardadas: {size}",
   "@imagesSavedSize": {
@@ -375,7 +364,6 @@
   "simulateApiOutage": "Simular caída de PokeAPI",
   "simulateApiOutageDescription": "Responde HTTP 503 sin salir a la red",
   "simulateApiOutageSaveError": "No se pudo guardar el ajuste; durará hasta cerrar la app",
-
   "catalogSearchHint": "Buscar por nombre o número",
   "catalogTypeFilter": "Tipos",
   "catalogAllTypes": "Todos los tipos",
@@ -389,10 +377,8 @@
   "catalogNoResults": "No se encontraron Pokémon",
   "catalogNoResultsMessage": "Prueba con otra búsqueda o cambia los filtros.",
   "catalogClearFilters": "Limpiar filtros",
-
   "catalogShowSearch": "Mostrar búsqueda",
   "catalogHideSearch": "Ocultar búsqueda",
-
   "catalogGenerationFilter": "Generaciones",
   "catalogAllGenerations": "Todas las generaciones",
   "catalogSelectTypes": "Seleccionar tipos",
@@ -416,7 +402,6 @@
       }
     }
   },
-
   "catalogPartialNotice": "Catálogo local: {savedCount} de {totalCount} Pokémon; los resultados pueden estar incompletos.",
   "@catalogPartialNotice": {
     "description": "Aviso de catálogo parcial con total conocido",
@@ -437,5 +422,103 @@
         "type": "int"
       }
     }
-  }
+  },
+  "triviaGuess": "¿Quién es ese Pokémon?",
+  "triviaIntro": "Identifica al Pokémon por su silueta.",
+  "triviaRules": "10 preguntas · 15 segundos por pregunta · 2500 puntos máximos",
+  "triviaOnlineReady": "Disponible en línea",
+  "triviaOfflineReady": "Disponible sin conexión",
+  "triviaMissingImages": "Te faltan {count} imágenes para jugar sin conexión.",
+  "@triviaMissingImages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "triviaMissingCatalog": "Sincroniza el catálogo para comenzar.",
+  "triviaAvailabilityError": "No se pudo comprobar la disponibilidad.",
+  "triviaPlay": "Iniciar partida",
+  "triviaGoCatalog": "Ir al catálogo",
+  "triviaRanking": "Ranking",
+  "triviaAchievements": "Logros",
+  "triviaImageLoading": "Cargando imagen…",
+  "triviaImageError": "No se pudo cargar la imagen.",
+  "triviaExit": "Salir de la partida",
+  "triviaExitMessage": "¿Quieres abandonar la partida? Los resultados no guardados se perderán.",
+  "triviaContinue": "Continuar",
+  "triviaCorrect": "¡Correcto!",
+  "triviaWrong": "Respuesta incorrecta",
+  "triviaTimeout": "Tiempo agotado",
+  "triviaNext": "Siguiente",
+  "triviaFinish": "Finalizar",
+  "triviaScore": "Puntos",
+  "triviaStartError": "No se pudo iniciar la partida.",
+  "triviaSaving": "Guardando partida…",
+  "triviaSaveError": "No se pudo completar el guardado.",
+  "triviaFinished": "Partida completada",
+  "triviaBack": "Volver a Trivia",
+  "triviaSilhouette": "Silueta del Pokémon",
+  "triviaCorrectCount": "Respuestas correctas",
+  "triviaAccuracy": "Porcentaje de aciertos",
+  "triviaResponseTime": "Tiempo de respuesta",
+  "triviaNewAchievements": "Nuevos logros",
+  "triviaNoNewAchievements": "No desbloqueaste nuevos logros en esta partida.",
+  "triviaReplay": "Volver a jugar",
+  "triviaAchievementFirstGame": "Primera partida",
+  "triviaAchievementStreakOfFive": "Racha de cinco",
+  "triviaAchievementPerfectGame": "Partida perfecta",
+  "triviaAchievementLightningAnswer": "Respuesta relámpago",
+  "triviaAchievementTenGames": "Diez partidas",
+  "triviaAchievementTwoThousandPoints": "2000 puntos",
+  "triviaHistoryError": "No se pudieron cargar los datos.",
+  "triviaRankingEmpty": "Todavía no hay partidas registradas.",
+  "triviaRankingScore": "{score} puntos",
+  "@triviaRankingScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "triviaRankingDetails": "{correct}/{total} aciertos · {seconds} s",
+  "@triviaRankingDetails": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "triviaAchievementProgress": "{count} de {total} logros desbloqueados",
+  "@triviaAchievementProgress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "triviaAchievementLocked": "Pendiente",
+  "triviaAchievementDate": "Desbloqueado: {date}",
+  "@triviaAchievementDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "triviaGoalFirst": "Completa una partida.",
+  "triviaGoalStreak": "Acierta cinco preguntas consecutivas.",
+  "triviaGoalPerfect": "Acierta las diez preguntas.",
+  "triviaGoalLightning": "Responde correctamente en menos de tres segundos.",
+  "triviaGoalTen": "Completa diez partidas.",
+  "triviaGoalPoints": "Obtén al menos 2000 puntos en una partida."
 }

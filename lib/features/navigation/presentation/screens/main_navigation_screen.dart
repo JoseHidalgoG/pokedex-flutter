@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pokedex_flutter/features/trivia/presentation/screens/trivia_home_screen.dart';
 
 import 'package:pokedex_flutter/features/catalog/presentation/screens/catalog_screen.dart';
 import 'package:pokedex_flutter/features/favorites/presentation/screens/favorites_screen.dart';
@@ -31,11 +32,14 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       child: Scaffold(
         body: IndexedStack(
           index: _selectedIndex,
-          children: const [
-            CatalogScreen(),
-            FavoritesScreen(),
-            _TriviaPlaceholderScreen(),
-            SettingsScreen(),
+          children: [
+            const CatalogScreen(),
+            const FavoritesScreen(),
+            TriviaHomeScreen(
+              active: _selectedIndex == 2,
+              onGoCatalog: () => setState(() => _selectedIndex = 0),
+            ),
+            const SettingsScreen(),
           ],
         ),
         bottomNavigationBar: NavigationBar(
@@ -67,20 +71,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _TriviaPlaceholderScreen extends StatelessWidget {
-  const _TriviaPlaceholderScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.navigationTrivia), centerTitle: true),
-      body: Center(child: Text(l10n.triviaComingSoon)),
     );
   }
 }

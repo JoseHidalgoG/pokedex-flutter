@@ -677,4 +677,179 @@ class AppLocalizationsEn extends AppLocalizations {
   String catalogPartialNoticeUnknownTotal(int savedCount) {
     return 'Local catalog: $savedCount Pokémon saved; results may be incomplete.';
   }
+
+  @override
+  String get triviaGuess => 'Who is that Pokémon?';
+
+  @override
+  String get triviaIntro => 'Identify the Pokémon by its silhouette.';
+
+  @override
+  String get triviaRules =>
+      '10 questions · 15 seconds per question · 2500 maximum points';
+
+  @override
+  String get triviaOnlineReady => 'Available online';
+
+  @override
+  String get triviaOfflineReady => 'Available offline';
+
+  @override
+  String triviaMissingImages(int count) {
+    return 'You need $count more images to play offline.';
+  }
+
+  @override
+  String get triviaMissingCatalog => 'Sync the catalog to get started.';
+
+  @override
+  String get triviaAvailabilityError => 'Could not check availability.';
+
+  @override
+  String get triviaPlay => 'Start game';
+
+  @override
+  String get triviaGoCatalog => 'Go to catalog';
+
+  @override
+  String get triviaRanking => 'Leaderboard';
+
+  @override
+  String get triviaAchievements => 'Achievements';
+
+  @override
+  String get triviaImageLoading => 'Loading image…';
+
+  @override
+  String get triviaImageError => 'Could not load the image.';
+
+  @override
+  String get triviaExit => 'Exit game';
+
+  @override
+  String get triviaExitMessage =>
+      'Leave the game? Unsaved results will be lost.';
+
+  @override
+  String get triviaContinue => 'Continue';
+
+  @override
+  String get triviaCorrect => 'Correct!';
+
+  @override
+  String get triviaWrong => 'Incorrect answer';
+
+  @override
+  String get triviaTimeout => 'Time is up';
+
+  @override
+  String get triviaNext => 'Next';
+
+  @override
+  String get triviaFinish => 'Finish';
+
+  @override
+  String get triviaScore => 'Points';
+
+  @override
+  String get triviaStartError => 'Could not start the game.';
+
+  @override
+  String get triviaSaving => 'Saving game…';
+
+  @override
+  String get triviaSaveError => 'Could not finish saving.';
+
+  @override
+  String get triviaFinished => 'Game completed';
+
+  @override
+  String get triviaBack => 'Back to Trivia';
+
+  @override
+  String get triviaSilhouette => 'Pokémon silhouette';
+
+  @override
+  String get triviaCorrectCount => 'Correct answers';
+
+  @override
+  String get triviaAccuracy => 'Accuracy';
+
+  @override
+  String get triviaResponseTime => 'Response time';
+
+  @override
+  String get triviaNewAchievements => 'New achievements';
+
+  @override
+  String get triviaNoNewAchievements =>
+      'No new achievements unlocked in this game.';
+
+  @override
+  String get triviaReplay => 'Play again';
+
+  @override
+  String get triviaAchievementFirstGame => 'First game';
+
+  @override
+  String get triviaAchievementStreakOfFive => 'Five-answer streak';
+
+  @override
+  String get triviaAchievementPerfectGame => 'Perfect game';
+
+  @override
+  String get triviaAchievementLightningAnswer => 'Lightning answer';
+
+  @override
+  String get triviaAchievementTenGames => 'Ten games';
+
+  @override
+  String get triviaAchievementTwoThousandPoints => '2000 points';
+
+  @override
+  String get triviaHistoryError => 'Could not load data.';
+
+  @override
+  String get triviaRankingEmpty => 'No games recorded yet.';
+
+  @override
+  String triviaRankingScore(int score) {
+    return '$score points';
+  }
+
+  @override
+  String triviaRankingDetails(int correct, int total, String seconds) {
+    return '$correct/$total correct · $seconds s';
+  }
+
+  @override
+  String triviaAchievementProgress(int count, int total) {
+    return '$count of $total achievements unlocked';
+  }
+
+  @override
+  String get triviaAchievementLocked => 'Locked';
+
+  @override
+  String triviaAchievementDate(String date) {
+    return 'Unlocked: $date';
+  }
+
+  @override
+  String get triviaGoalFirst => 'Complete a game.';
+
+  @override
+  String get triviaGoalStreak => 'Answer five questions correctly in a row.';
+
+  @override
+  String get triviaGoalPerfect => 'Answer all ten questions correctly.';
+
+  @override
+  String get triviaGoalLightning => 'Answer correctly in under three seconds.';
+
+  @override
+  String get triviaGoalTen => 'Complete ten games.';
+
+  @override
+  String get triviaGoalPoints => 'Earn at least 2000 points in one game.';
 }
