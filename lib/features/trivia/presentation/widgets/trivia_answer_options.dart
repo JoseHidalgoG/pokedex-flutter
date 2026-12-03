@@ -1,0 +1,37 @@
+import 'package:flutter/material.dart';
+import 'package:pokedex_flutter/features/trivia/domain/entities/trivia_question.dart';
+
+class TriviaAnswerOptions extends StatelessWidget {
+  const TriviaAnswerOptions({
+    super.key,
+    required this.question,
+    required this.onAnswer,
+    this.revealed = false,
+    this.selectedId,
+  });
+  final TriviaQuestion question;
+  final ValueChanged<int>? onAnswer;
+  final bool revealed;
+  final int? selectedId;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final option in question.options)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: OutlinedButton.icon(
+            onPressed: onAnswer == null ? null : () => onAnswer!(option.id),
+            icon: Icon(
+              revealed && option.id == question.pokemon.id
+                  ? Icons.check_circle
+                  : revealed && option.id == selectedId
+                  ? Icons.cancel
+                  : Icons.circle_outlined,
+            ),
+            label: Text(option.name),
+          ),
+        ),
+    ],
+  );
+}

@@ -1231,6 +1231,330 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Catálogo local: {savedCount} Pokémon guardados; los resultados pueden estar incompletos.'**
   String catalogPartialNoticeUnknownTotal(int savedCount);
+
+  /// No description provided for @triviaGuess.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quién es ese Pokémon?'**
+  String get triviaGuess;
+
+  /// No description provided for @triviaIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Identifica al Pokémon por su silueta.'**
+  String get triviaIntro;
+
+  /// No description provided for @triviaRules.
+  ///
+  /// In es, this message translates to:
+  /// **'10 preguntas · 15 segundos por pregunta · 2500 puntos máximos'**
+  String get triviaRules;
+
+  /// No description provided for @triviaOnlineReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Disponible en línea'**
+  String get triviaOnlineReady;
+
+  /// No description provided for @triviaOfflineReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Disponible sin conexión'**
+  String get triviaOfflineReady;
+
+  /// No description provided for @triviaMissingImages.
+  ///
+  /// In es, this message translates to:
+  /// **'Te faltan {count} imágenes para jugar sin conexión.'**
+  String triviaMissingImages(int count);
+
+  /// No description provided for @triviaMissingCatalog.
+  ///
+  /// In es, this message translates to:
+  /// **'Sincroniza el catálogo para comenzar.'**
+  String get triviaMissingCatalog;
+
+  /// No description provided for @triviaAvailabilityError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo comprobar la disponibilidad.'**
+  String get triviaAvailabilityError;
+
+  /// No description provided for @triviaPlay.
+  ///
+  /// In es, this message translates to:
+  /// **'Iniciar partida'**
+  String get triviaPlay;
+
+  /// No description provided for @triviaGoCatalog.
+  ///
+  /// In es, this message translates to:
+  /// **'Ir al catálogo'**
+  String get triviaGoCatalog;
+
+  /// No description provided for @triviaRanking.
+  ///
+  /// In es, this message translates to:
+  /// **'Ranking'**
+  String get triviaRanking;
+
+  /// No description provided for @triviaAchievements.
+  ///
+  /// In es, this message translates to:
+  /// **'Logros'**
+  String get triviaAchievements;
+
+  /// No description provided for @triviaImageLoading.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando imagen…'**
+  String get triviaImageLoading;
+
+  /// No description provided for @triviaImageError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar la imagen.'**
+  String get triviaImageError;
+
+  /// No description provided for @triviaExit.
+  ///
+  /// In es, this message translates to:
+  /// **'Salir de la partida'**
+  String get triviaExit;
+
+  /// No description provided for @triviaExitMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quieres abandonar la partida? Los resultados no guardados se perderán.'**
+  String get triviaExitMessage;
+
+  /// No description provided for @triviaContinue.
+  ///
+  /// In es, this message translates to:
+  /// **'Continuar'**
+  String get triviaContinue;
+
+  /// No description provided for @triviaCorrect.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Correcto!'**
+  String get triviaCorrect;
+
+  /// No description provided for @triviaWrong.
+  ///
+  /// In es, this message translates to:
+  /// **'Respuesta incorrecta'**
+  String get triviaWrong;
+
+  /// No description provided for @triviaTimeout.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo agotado'**
+  String get triviaTimeout;
+
+  /// No description provided for @triviaNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get triviaNext;
+
+  /// No description provided for @triviaFinish.
+  ///
+  /// In es, this message translates to:
+  /// **'Finalizar'**
+  String get triviaFinish;
+
+  /// No description provided for @triviaScore.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntos'**
+  String get triviaScore;
+
+  /// No description provided for @triviaStartError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo iniciar la partida.'**
+  String get triviaStartError;
+
+  /// No description provided for @triviaSaving.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardando partida…'**
+  String get triviaSaving;
+
+  /// No description provided for @triviaSaveError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo completar el guardado.'**
+  String get triviaSaveError;
+
+  /// No description provided for @triviaFinished.
+  ///
+  /// In es, this message translates to:
+  /// **'Partida completada'**
+  String get triviaFinished;
+
+  /// No description provided for @triviaBack.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a Trivia'**
+  String get triviaBack;
+
+  /// No description provided for @triviaSilhouette.
+  ///
+  /// In es, this message translates to:
+  /// **'Silueta del Pokémon'**
+  String get triviaSilhouette;
+
+  /// No description provided for @triviaCorrectCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Respuestas correctas'**
+  String get triviaCorrectCount;
+
+  /// No description provided for @triviaAccuracy.
+  ///
+  /// In es, this message translates to:
+  /// **'Porcentaje de aciertos'**
+  String get triviaAccuracy;
+
+  /// No description provided for @triviaResponseTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo de respuesta'**
+  String get triviaResponseTime;
+
+  /// No description provided for @triviaNewAchievements.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevos logros'**
+  String get triviaNewAchievements;
+
+  /// No description provided for @triviaNoNewAchievements.
+  ///
+  /// In es, this message translates to:
+  /// **'No desbloqueaste nuevos logros en esta partida.'**
+  String get triviaNoNewAchievements;
+
+  /// No description provided for @triviaReplay.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a jugar'**
+  String get triviaReplay;
+
+  /// No description provided for @triviaAchievementFirstGame.
+  ///
+  /// In es, this message translates to:
+  /// **'Primera partida'**
+  String get triviaAchievementFirstGame;
+
+  /// No description provided for @triviaAchievementStreakOfFive.
+  ///
+  /// In es, this message translates to:
+  /// **'Racha de cinco'**
+  String get triviaAchievementStreakOfFive;
+
+  /// No description provided for @triviaAchievementPerfectGame.
+  ///
+  /// In es, this message translates to:
+  /// **'Partida perfecta'**
+  String get triviaAchievementPerfectGame;
+
+  /// No description provided for @triviaAchievementLightningAnswer.
+  ///
+  /// In es, this message translates to:
+  /// **'Respuesta relámpago'**
+  String get triviaAchievementLightningAnswer;
+
+  /// No description provided for @triviaAchievementTenGames.
+  ///
+  /// In es, this message translates to:
+  /// **'Diez partidas'**
+  String get triviaAchievementTenGames;
+
+  /// No description provided for @triviaAchievementTwoThousandPoints.
+  ///
+  /// In es, this message translates to:
+  /// **'2000 puntos'**
+  String get triviaAchievementTwoThousandPoints;
+
+  /// No description provided for @triviaHistoryError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudieron cargar los datos.'**
+  String get triviaHistoryError;
+
+  /// No description provided for @triviaRankingEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay partidas registradas.'**
+  String get triviaRankingEmpty;
+
+  /// No description provided for @triviaRankingScore.
+  ///
+  /// In es, this message translates to:
+  /// **'{score} puntos'**
+  String triviaRankingScore(int score);
+
+  /// No description provided for @triviaRankingDetails.
+  ///
+  /// In es, this message translates to:
+  /// **'{correct}/{total} aciertos · {seconds} s'**
+  String triviaRankingDetails(int correct, int total, String seconds);
+
+  /// No description provided for @triviaAchievementProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} de {total} logros desbloqueados'**
+  String triviaAchievementProgress(int count, int total);
+
+  /// No description provided for @triviaAchievementLocked.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente'**
+  String get triviaAchievementLocked;
+
+  /// No description provided for @triviaAchievementDate.
+  ///
+  /// In es, this message translates to:
+  /// **'Desbloqueado: {date}'**
+  String triviaAchievementDate(String date);
+
+  /// No description provided for @triviaGoalFirst.
+  ///
+  /// In es, this message translates to:
+  /// **'Completa una partida.'**
+  String get triviaGoalFirst;
+
+  /// No description provided for @triviaGoalStreak.
+  ///
+  /// In es, this message translates to:
+  /// **'Acierta cinco preguntas consecutivas.'**
+  String get triviaGoalStreak;
+
+  /// No description provided for @triviaGoalPerfect.
+  ///
+  /// In es, this message translates to:
+  /// **'Acierta las diez preguntas.'**
+  String get triviaGoalPerfect;
+
+  /// No description provided for @triviaGoalLightning.
+  ///
+  /// In es, this message translates to:
+  /// **'Responde correctamente en menos de tres segundos.'**
+  String get triviaGoalLightning;
+
+  /// No description provided for @triviaGoalTen.
+  ///
+  /// In es, this message translates to:
+  /// **'Completa diez partidas.'**
+  String get triviaGoalTen;
+
+  /// No description provided for @triviaGoalPoints.
+  ///
+  /// In es, this message translates to:
+  /// **'Obtén al menos 2000 puntos en una partida.'**
+  String get triviaGoalPoints;
 }
 
 class _AppLocalizationsDelegate

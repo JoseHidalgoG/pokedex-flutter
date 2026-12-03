@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:pokedex_flutter/features/trivia/domain/entities/trivia_availability.dart';
+import 'package:pokedex_flutter/features/trivia/domain/entities/trivia_candidates.dart';
+import 'package:pokedex_flutter/features/trivia/presentation/providers/trivia_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -32,6 +35,16 @@ void main() {
     required Locale locale,
   }) {
     return [
+      triviaCandidatesProvider.overrideWith(
+        (ref) async => TriviaCandidates(
+          availability: TriviaAvailability(
+            isOnline: true,
+            catalogCount: pokemon.length,
+            savedArtworkCount: 0,
+          ),
+          pokemon: [],
+        ),
+      ),
       catalogQueryRepositoryProvider.overrideWithValue(
         FakeCatalogQueryRepository(),
       ),
@@ -130,7 +143,7 @@ void main() {
     );
 
     expect(navigationBar.selectedIndex, 2);
-    expect(find.text('Próximamente'), findsOneWidget);
+    expect(find.text('¿Quién es ese Pokémon?'), findsOneWidget);
   });
 
   testWidgets('permite navegar a Ajustes', (tester) async {
@@ -248,7 +261,7 @@ void main() {
     );
 
     expect(navigationBar.selectedIndex, 2);
-    expect(find.text('Próximamente'), findsOneWidget);
+    expect(find.text('¿Quién es ese Pokémon?'), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pump();

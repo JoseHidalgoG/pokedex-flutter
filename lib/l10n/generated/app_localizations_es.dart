@@ -629,4 +629,181 @@ class AppLocalizationsEs extends AppLocalizations {
   String catalogPartialNoticeUnknownTotal(int savedCount) {
     return 'Catálogo local: $savedCount Pokémon guardados; los resultados pueden estar incompletos.';
   }
+
+  @override
+  String get triviaGuess => '¿Quién es ese Pokémon?';
+
+  @override
+  String get triviaIntro => 'Identifica al Pokémon por su silueta.';
+
+  @override
+  String get triviaRules =>
+      '10 preguntas · 15 segundos por pregunta · 2500 puntos máximos';
+
+  @override
+  String get triviaOnlineReady => 'Disponible en línea';
+
+  @override
+  String get triviaOfflineReady => 'Disponible sin conexión';
+
+  @override
+  String triviaMissingImages(int count) {
+    return 'Te faltan $count imágenes para jugar sin conexión.';
+  }
+
+  @override
+  String get triviaMissingCatalog => 'Sincroniza el catálogo para comenzar.';
+
+  @override
+  String get triviaAvailabilityError =>
+      'No se pudo comprobar la disponibilidad.';
+
+  @override
+  String get triviaPlay => 'Iniciar partida';
+
+  @override
+  String get triviaGoCatalog => 'Ir al catálogo';
+
+  @override
+  String get triviaRanking => 'Ranking';
+
+  @override
+  String get triviaAchievements => 'Logros';
+
+  @override
+  String get triviaImageLoading => 'Cargando imagen…';
+
+  @override
+  String get triviaImageError => 'No se pudo cargar la imagen.';
+
+  @override
+  String get triviaExit => 'Salir de la partida';
+
+  @override
+  String get triviaExitMessage =>
+      '¿Quieres abandonar la partida? Los resultados no guardados se perderán.';
+
+  @override
+  String get triviaContinue => 'Continuar';
+
+  @override
+  String get triviaCorrect => '¡Correcto!';
+
+  @override
+  String get triviaWrong => 'Respuesta incorrecta';
+
+  @override
+  String get triviaTimeout => 'Tiempo agotado';
+
+  @override
+  String get triviaNext => 'Siguiente';
+
+  @override
+  String get triviaFinish => 'Finalizar';
+
+  @override
+  String get triviaScore => 'Puntos';
+
+  @override
+  String get triviaStartError => 'No se pudo iniciar la partida.';
+
+  @override
+  String get triviaSaving => 'Guardando partida…';
+
+  @override
+  String get triviaSaveError => 'No se pudo completar el guardado.';
+
+  @override
+  String get triviaFinished => 'Partida completada';
+
+  @override
+  String get triviaBack => 'Volver a Trivia';
+
+  @override
+  String get triviaSilhouette => 'Silueta del Pokémon';
+
+  @override
+  String get triviaCorrectCount => 'Respuestas correctas';
+
+  @override
+  String get triviaAccuracy => 'Porcentaje de aciertos';
+
+  @override
+  String get triviaResponseTime => 'Tiempo de respuesta';
+
+  @override
+  String get triviaNewAchievements => 'Nuevos logros';
+
+  @override
+  String get triviaNoNewAchievements =>
+      'No desbloqueaste nuevos logros en esta partida.';
+
+  @override
+  String get triviaReplay => 'Volver a jugar';
+
+  @override
+  String get triviaAchievementFirstGame => 'Primera partida';
+
+  @override
+  String get triviaAchievementStreakOfFive => 'Racha de cinco';
+
+  @override
+  String get triviaAchievementPerfectGame => 'Partida perfecta';
+
+  @override
+  String get triviaAchievementLightningAnswer => 'Respuesta relámpago';
+
+  @override
+  String get triviaAchievementTenGames => 'Diez partidas';
+
+  @override
+  String get triviaAchievementTwoThousandPoints => '2000 puntos';
+
+  @override
+  String get triviaHistoryError => 'No se pudieron cargar los datos.';
+
+  @override
+  String get triviaRankingEmpty => 'Todavía no hay partidas registradas.';
+
+  @override
+  String triviaRankingScore(int score) {
+    return '$score puntos';
+  }
+
+  @override
+  String triviaRankingDetails(int correct, int total, String seconds) {
+    return '$correct/$total aciertos · $seconds s';
+  }
+
+  @override
+  String triviaAchievementProgress(int count, int total) {
+    return '$count de $total logros desbloqueados';
+  }
+
+  @override
+  String get triviaAchievementLocked => 'Pendiente';
+
+  @override
+  String triviaAchievementDate(String date) {
+    return 'Desbloqueado: $date';
+  }
+
+  @override
+  String get triviaGoalFirst => 'Completa una partida.';
+
+  @override
+  String get triviaGoalStreak => 'Acierta cinco preguntas consecutivas.';
+
+  @override
+  String get triviaGoalPerfect => 'Acierta las diez preguntas.';
+
+  @override
+  String get triviaGoalLightning =>
+      'Responde correctamente en menos de tres segundos.';
+
+  @override
+  String get triviaGoalTen => 'Completa diez partidas.';
+
+  @override
+  String get triviaGoalPoints => 'Obtén al menos 2000 puntos en una partida.';
 }
