@@ -233,6 +233,14 @@
       }
     }
   },
+  "detailEvolutionConditionSemantics": "Evoluciona por: {condition}",
+  "@detailEvolutionConditionSemantics": {
+    "placeholders": {
+      "condition": {
+        "type": "String"
+      }
+    }
+  },
   "detailMoveLevelSpoken": "Nivel {level}",
   "@detailMoveLevelSpoken": {
     "placeholders": {

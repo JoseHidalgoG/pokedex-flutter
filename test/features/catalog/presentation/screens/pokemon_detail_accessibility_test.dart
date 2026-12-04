@@ -281,6 +281,37 @@ void main() {
       },
     );
 
+    testWidgets(
+      'lee cada condición de evolución entre las dos especies que une',
+      (tester) async {
+        final semantics = tester.ensureSemantics();
+        useScreen(tester, const Size(800, 600));
+        await pumpDetail(tester);
+        await openTab(tester, 'Evoluciones');
+
+        const evolutionReading = [
+          'Pichu',
+          'Evoluciona por: Amistad',
+          'Pikachu, actual',
+          'Evoluciona por: Thunder Stone',
+          'Raichu',
+        ];
+        final readLabels = [
+          for (final node in tester.semantics.simulatedAccessibilityTraversal())
+            node.label,
+        ];
+
+        expect(
+          readLabels.where(evolutionReading.contains).toList(),
+          evolutionReading,
+        );
+        expect(readLabels.where((label) => label.contains('Thunder Stone')), [
+          'Evoluciona por: Thunder Stone',
+        ]);
+        semantics.dispose();
+      },
+    );
+
     testWidgets('lee cada movimiento con su nivel, nombre y tipo', (
       tester,
     ) async {
@@ -313,6 +344,9 @@ void main() {
         find.bySemanticsLabel(RegExp(r'^Attack: 55 of 255, 22\s?%$')),
         findsOneWidget,
       );
+
+      await openTab(tester, 'Evolutions');
+      expect(find.bySemanticsLabel('Evolves by: Friendship'), findsOneWidget);
       semantics.dispose();
     });
   });

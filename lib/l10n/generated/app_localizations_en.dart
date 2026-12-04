@@ -387,6 +387,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String detailEvolutionConditionSemantics(String condition) {
+    return 'Evolves by: $condition';
+  }
+
+  @override
   String detailMoveLevelSpoken(int level) {
     return 'Level $level';
   }

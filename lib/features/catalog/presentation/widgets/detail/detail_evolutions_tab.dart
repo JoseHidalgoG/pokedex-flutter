@@ -56,9 +56,6 @@ class _EvolutionBranch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final colorScheme = Theme.of(context).colorScheme;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -69,27 +66,7 @@ class _EvolutionBranch extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Row(
-                    spacing: 6,
-                    children: [
-                      Icon(
-                        Icons.subdirectory_arrow_right,
-                        size: 18,
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                      if (evolution.trigger case final trigger?)
-                        Flexible(
-                          child: Text(
-                            evolutionTriggerTextOf(trigger, l10n),
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(color: colorScheme.onSurfaceVariant),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+                _EvolutionCondition(trigger: evolution.trigger),
                 _EvolutionBranch(
                   node: evolution,
                   shownSpeciesId: shownSpeciesId,
@@ -98,6 +75,54 @@ class _EvolutionBranch extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+class _EvolutionCondition extends StatelessWidget {
+  const _EvolutionCondition({required this.trigger});
+
+  final EvolutionTrigger? trigger;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final colorScheme = Theme.of(context).colorScheme;
+    final conditionText = switch (trigger) {
+      final trigger? => evolutionTriggerTextOf(trigger, l10n),
+      null => null,
+    };
+
+    final row = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        spacing: 6,
+        children: [
+          Icon(
+            Icons.subdirectory_arrow_right,
+            size: 18,
+            color: colorScheme.onSurfaceVariant,
+          ),
+          if (conditionText != null)
+            Flexible(
+              child: Text(
+                conditionText,
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: colorScheme.onSurfaceVariant),
+              ),
+            ),
+        ],
+      ),
+    );
+
+    if (conditionText == null) {
+      return row;
+    }
+    return Semantics(
+      container: true,
+      label: l10n.detailEvolutionConditionSemantics(conditionText),
+      excludeSemantics: true,
+      child: row,
     );
   }
 }
