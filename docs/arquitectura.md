@@ -65,7 +65,19 @@ lib/
         texts/     espacio de las imágenes en MB
         widgets/   secciones «Imágenes» y «Herramientas de demostración»
     trivia/
-      data/        tablas trivia_results, trivia_answers y achievements
+      data/        tablas trivia_results, trivia_answers y achievements, TriviaDao
+                   y TriviaRepositoryImpl
+      domain/      reglas de la partida (TriviaRules)
+        entities/  pregunta, respuesta, resultado, logro, candidatos y disponibilidad
+        repositories/ contrato TriviaRepository
+        services/  generador de preguntas, puntuación y logros, en Dart puro
+        usecases/  LoadTriviaCandidates y FinishTriviaGame
+      presentation/
+        controllers/ TriviaGameController, la partida pregunta a pregunta
+        providers/ candidatos, ranking, logros y dependencias de la trivia
+        screens/   inicio, partida, resultado, ranking y logros
+        state/     estados de la partida
+        widgets/   silueta, opciones, cuenta atrás, disponibilidad y logros
   l10n/            textos en ARB (español e inglés) y AppLocalizations generado
 
 integration_test/
@@ -155,6 +167,61 @@ flowchart LR
 ```
 
 `KeepPokemonOffline` también usa `PokemonDetailRepository`: guarda el artwork y, si el detalle nunca se descargó, lo pide una vez.
+
+### Funcionalidades del usuario
+
+Favoritos, Ajustes y la trivia guardan datos del usuario: no vienen de PokeAPI, no se sincronizan y la restauración no los toca (OF-21). Siguen las mismas capas, con su contrato en `domain` y su DAO en `data`, sobre la misma base. Se apoyan en el catálogo en dos puntos: Favoritos filtra el catálogo guardado con los ids marcados, y la trivia elige sus preguntas entre el catálogo y los Pokémon con el artwork en disco (ADR-0007).
+
+```mermaid
+flowchart LR
+  subgraph presentation
+    FavoritesScreen["FavoritesScreen · FavoriteButton"]
+    SettingsScreen["SettingsScreen<br/>idioma y tema"]
+    TriviaScreens["TriviaHomeScreen · TriviaGameScreen<br/>TriviaResultScreen · ranking y logros"]
+    Controller[TriviaGameController]
+  end
+
+  subgraph domain
+    FavoriteUseCases["WatchFavorites · WatchIsFavorite<br/>ToggleFavorite"]
+    TriviaUseCases["LoadTriviaCandidates · FinishTriviaGame"]
+    TriviaServices["TriviaQuestionGenerator · TriviaScoring<br/>AchievementEvaluator · TriviaRules"]
+    FavoritesContract[["FavoritesRepository"]]
+    SettingsContract[["SettingsRepository"]]
+    TriviaContract[["TriviaRepository"]]
+    CatalogUseCases["WatchCatalog<br/>GetPokemonIdsWithSavedArtwork"]
+  end
+
+  subgraph data
+    FavoritesRepo[DriftFavoritesRepository]
+    FavoritesDao[FavoritesDao]
+    SettingsRepo[SettingsRepositoryImpl]
+    PreferencesDao[UserPreferencesDao]
+    TriviaRepo[TriviaRepositoryImpl]
+    TriviaDao[TriviaDao]
+  end
+
+  Db[(AppDatabase<br/>SQLite)]
+
+  FavoritesScreen --> FavoriteUseCases
+  FavoritesScreen -- Pokémon guardados --> CatalogUseCases
+  SettingsScreen --> SettingsContract
+  TriviaScreens --> Controller
+  Controller --> TriviaUseCases
+  Controller -- preguntas y puntos --> TriviaServices
+  TriviaUseCases -- candidatos --> CatalogUseCases
+  TriviaUseCases -- logros --> TriviaServices
+  FavoriteUseCases --> FavoritesContract
+  TriviaUseCases --> TriviaContract
+  FavoritesRepo -. implementa .-> FavoritesContract
+  SettingsRepo -. implementa .-> SettingsContract
+  TriviaRepo -. implementa .-> TriviaContract
+  FavoritesRepo --> FavoritesDao
+  SettingsRepo --> PreferencesDao
+  TriviaRepo --> TriviaDao
+  FavoritesDao --> Db
+  PreferencesDao --> Db
+  TriviaDao --> Db
+```
 
 ## Sincronización al abrir la app
 
@@ -521,6 +588,48 @@ flowchart TD
 - **Guardar todas.** Ajustes › Imágenes › «Guardar imágenes para usar sin conexión» descarga de 4 en 4 los artworks de los Pokémon por defecto que faltan y se detiene tras 10 fallos seguidos.
 - **Borrar.** Vacía la caché propia y la del gestor por defecto, y limpia las imágenes ya decodificadas en memoria.
 - **Contrato para la trivia.** `GetPokemonIdsWithSavedArtwork` devuelve los ids cuyo artwork está en disco. Comprueba que cada archivo exista, porque Android puede vaciar la carpeta de caché y dejar el índice con filas sin archivo.
+
+## Una partida de trivia
+
+La trivia no llama a PokeAPI: pregunta sobre el catálogo guardado. Con conexión puede usar cualquier Pokémon del catálogo, porque la silueta se descarga si hace falta. Sin conexión solo usa los que tienen el artwork en disco, y no deja empezar si son menos de 20 (`TriviaRules.offlineMinimum`, RF-TRV-05). La puntuación y los logros son funciones puras de `domain`, y el resultado se guarda en una transacción.
+
+```mermaid
+sequenceDiagram
+  actor U as Usuario
+  participant C as TriviaGameController
+  participant L as LoadTriviaCandidates
+  participant Cat as Catálogo e imágenes
+  participant G as TriviaQuestionGenerator
+  participant F as FinishTriviaGame
+  participant Dao as TriviaDao
+
+  U->>C: Iniciar partida
+  C->>L: candidatos (con o sin conexión)
+  L->>Cat: WatchCatalog y GetPokemonIdsWithSavedArtwork
+  Cat-->>L: catálogo e ids con artwork en disco
+  alt sin conexión y menos de 20 imágenes
+    L-->>C: no se puede empezar
+    C-->>U: «Te faltan N imágenes para jugar sin conexión»
+  else hay candidatos suficientes
+    L-->>C: candidatos
+    C->>G: generate(candidatos)
+    G-->>C: 10 preguntas de 4 opciones
+    loop cada pregunta
+      C->>C: carga la silueta y cuenta 15 s
+      U->>C: elige una opción o se acaba el tiempo
+      C->>C: TriviaScoring.pointsFor, 100 puntos más 10 por segundo sobrante
+    end
+    C->>F: save(partida)
+    F->>Dao: saveGame, en una transacción el resultado y sus 10 respuestas
+    C->>F: evaluateAndUnlock(partida)
+    F->>Dao: cuántas partidas hay y qué logros tiene
+    F->>F: AchievementEvaluator.evaluate
+    F->>Dao: unlockAchievements con los nuevos
+    C-->>U: resultado, puntos y logros nuevos
+  end
+```
+
+Los seis logros y sus umbrales están en `AchievementEvaluator`: la primera partida, 5 aciertos seguidos, una partida perfecta (10 de 10), un acierto en menos de 3 s, 10 partidas jugadas y 2000 puntos o más en una partida. La puntuación máxima es 2500.
 
 ## Modelo de datos
 
