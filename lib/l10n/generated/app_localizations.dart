@@ -775,6 +775,12 @@ abstract class AppLocalizations {
   /// **'{name}, actual'**
   String detailCurrentEvolutionSemantics(String name);
 
+  /// No description provided for @detailEvolutionConditionSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'Evoluciona por: {condition}'**
+  String detailEvolutionConditionSemantics(String condition);
+
   /// No description provided for @detailMoveLevelSpoken.
   ///
   /// In es, this message translates to:

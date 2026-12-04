@@ -140,6 +140,7 @@
   "detailStatTotalSemantics": "Total: {total}",
   "detailCurrentEvolution": "Current",
   "detailCurrentEvolutionSemantics": "{name}, current",
+  "detailEvolutionConditionSemantics": "Evolves by: {condition}",
   "detailMoveLevelSpoken": "Level {level}",
   "detailMoveOnEvolutionSpoken": "On evolution",
   "detailMoveTypeSemantics": "{move}, {type} type",
