@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado
 - **Fecha:** 2026-11-26
+- **Actualizado:** 2026-12-04, con la trivia ya conectada al contrato y la medida en el teléfono de la demo
 
 ## Contexto
 
@@ -22,7 +23,7 @@ Toda imagen de un Pokémon pasa por un gestor propio de `flutter_cache_manager`,
 - **Respaldo.** Si el archivo no está y no hay red, se muestra el icono de respaldo. En el detalle, antes se prueba el sprite `front_default`.
 - **Guardar todas.** En Ajustes, «Guardar imágenes para usar sin conexión» llama a `SaveAllArtwork`. `CachedPokemonImageRepository` lee las URLs de los Pokémon por defecto guardados (`CatalogDao.readArtworkUrls`), descarta las que ya están en disco y descarga el resto de 4 en 4 (`artworkDownloadsAtOnce`). Tras cada descarga emite el avance, que la sección muestra como «412 de 1025 guardadas». Se detiene tras 10 fallos seguidos (`artworkFailuresInARowBeforeStopping`), porque eso significa que la red se fue. El avance vive en un `Notifier` que no se descarta, así que salir de Ajustes no corta la descarga. El botón solo se desactiva sin red: con «Servicio no disponible» funciona, porque GitHub no es PokeAPI.
 - **Espacio y borrado.** La misma sección muestra «Imágenes guardadas: 132,7 MB», la suma de los archivos que existen en disco, con 1 MB = 1 000 000 bytes. «Borrar imágenes» pide confirmación y vacía dos gestores: el propio y el gestor por defecto, que conserva en `cache/libCachedImageData` las imágenes de las versiones anteriores a esta caché. Después limpia las imágenes ya decodificadas en memoria (`imageCache`).
-- **Contrato para la trivia.** `GetPokemonIdsWithSavedArtwork` devuelve los ids de los Pokémon por defecto cuyo artwork está en disco. Hace una sola lectura del índice (`getAllObjects`) y comprueba que cada archivo exista, porque el sistema puede vaciar la carpeta y dejar filas del índice sin su archivo. Sin conexión, la trivia elige sus preguntas entre esos ids, y pinta la silueta con `PokemonCachedImage` o con el gestor de `pokemonImageCacheManagerProvider`, para no saltarse el gestor acotado.
+- **Contrato para la trivia.** `GetPokemonIdsWithSavedArtwork` devuelve los ids de los Pokémon por defecto cuyo artwork está en disco. Hace una sola lectura del índice (`getAllObjects`) y comprueba que cada archivo exista, porque el sistema puede vaciar la carpeta y dejar filas del índice sin su archivo. La trivia lo usa así: `LoadTriviaCandidates` cruza el catálogo guardado con esos ids y, sin conexión, solo deja jugar si hay al menos 20 (`TriviaRules.offlineMinimum`) y pregunta solo por ellos. La silueta se pinta con el gestor de `pokemonImageCacheManagerProvider`, así que tampoco se salta la caché acotada.
 - **Contrato para los favoritos (RF-FAV-03).** `KeepPokemonOffline(id)` guarda el artwork del Pokémon y, si su detalle nunca se descargó, lo descarga una vez: en ese momento si hay servicio, o en la siguiente reconexión (`SyncScheduler.runWhenOnline`). No se registra para cada reconexión, así que 30 favoritos no cuestan 30 llamadas por reconexión. Cuesta como mucho una llamada de usuario por favorito nuevo.
 - **Hero.** `pokemonArtworkHeroTag(id)` es la etiqueta que comparten la imagen de la lista y la del detalle. El detalle ya envuelve su imagen en `Hero`; mientras la lista no lo haga, no se anima nada.
 
@@ -40,7 +41,7 @@ Medido en el emulador el 2026-11-25 (Medium_Phone, Wi-Fi), partiendo de la cach�
 | Segunda pulsación de «Guardar imágenes» | Termina al instante con «1025 de 1025» y no descarga nada |
 | «Borrar imágenes» | Menos de 3 s; 0 archivos, «0,0 MB» y el índice en 16 KB |
 
-El plan estimaba unos 160 MB a partir de las 8 primeras imágenes. Los archivos son los mismos en cualquier dispositivo, así que el teléfono de la demo ocupa lo mismo.
+El plan estimaba unos 160 MB a partir de las 8 primeras imágenes. Los archivos son los mismos en cualquier dispositivo. En el teléfono de la demo (Galaxy S23 Ultra, Wi-Fi), el 2026-12-02, guardar las 1025 después de borrarlas tardó 23 y 27 s en dos intentos, mientras se desplazaba el catálogo, y Ajustes mostró 132,6 MB. Esos dos intentos son los recorridos B y C de `docs/rendimiento.md`.
 
 ## Vigencia de los archivos
 
