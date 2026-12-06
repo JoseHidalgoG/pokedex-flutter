@@ -254,7 +254,6 @@
     }
   },
   "detailLoading": "Cargando",
-
   "statHp": "PS",
   "statAttack": "Ataque",
   "statDefense": "Defensa",
@@ -520,5 +519,10 @@
   "triviaGoalPerfect": "Acierta las diez preguntas.",
   "triviaGoalLightning": "Responde correctamente en menos de tres segundos.",
   "triviaGoalTen": "Completa diez partidas.",
-  "triviaGoalPoints": "Obtén al menos 2000 puntos en una partida."
+  "triviaGoalPoints": "Obtén al menos 2000 puntos en una partida.",
+  "shareCardTitle": "Tarjeta Pokémon",
+  "shareCardGenerate": "Generar imagen",
+  "shareCardCaptureError": "No se pudo generar la imagen.",
+  "shareCardArtworkPending": "La ilustración debe estar disponible para generar la tarjeta.",
+  "shareCardShare": "Compartir imagen"
 }

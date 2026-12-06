@@ -144,7 +144,6 @@
   "detailMoveOnEvolutionSpoken": "On evolution",
   "detailMoveTypeSemantics": "{move}, {type} type",
   "detailLoading": "Loading",
-
   "statHp": "HP",
   "statAttack": "Attack",
   "statDefense": "Defense",
@@ -359,5 +358,10 @@
   "triviaGoalPerfect": "Answer all ten questions correctly.",
   "triviaGoalLightning": "Answer correctly in under three seconds.",
   "triviaGoalTen": "Complete ten games.",
-  "triviaGoalPoints": "Earn at least 2000 points in one game."
+  "triviaGoalPoints": "Earn at least 2000 points in one game.",
+  "shareCardTitle": "Pokémon card",
+  "shareCardGenerate": "Generate image",
+  "shareCardCaptureError": "Could not generate the image.",
+  "shareCardArtworkPending": "Artwork must be available to generate the card.",
+  "shareCardShare": "Share image"
 }

@@ -852,4 +852,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get triviaGoalPoints => 'Earn at least 2000 points in one game.';
+
+  @override
+  String get shareCardTitle => 'Pokémon card';
+
+  @override
+  String get shareCardGenerate => 'Generate image';
+
+  @override
+  String get shareCardCaptureError => 'Could not generate the image.';
+
+  @override
+  String get shareCardArtworkPending =>
+      'Artwork must be available to generate the card.';
+
+  @override
+  String get shareCardShare => 'Share image';
 }

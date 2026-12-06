@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:pokedex_flutter/features/catalog/domain/entities/pokemon_detail.dart';
+import 'package:pokedex_flutter/features/catalog/presentation/screens/pokemon_share_card_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pokedex_flutter/core/share/share_text_provider.dart';
 import 'package:pokedex_flutter/features/catalog/domain/entities/pokemon.dart';
@@ -113,6 +115,17 @@ class _PokemonDetailScreenState extends ConsumerState<PokemonDetailScreen> {
                 onPressed: _toggleShiny,
               ),
               FavoriteButton(pokemonId: pokemon.id),
+              IconButton(
+                tooltip: l10n.shareCardTitle,
+                icon: const Icon(Icons.image_outlined),
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute<void>(
+                    builder: (_) => PokemonShareCardScreen(
+                      detail: detail ?? PokemonDetail(pokemon: pokemon),
+                    ),
+                  ),
+                ),
+              ),
               Builder(
                 builder: (buttonContext) => IconButton(
                   tooltip: l10n.detailShare,
