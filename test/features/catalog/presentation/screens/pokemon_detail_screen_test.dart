@@ -352,6 +352,24 @@ void main() {
     expect(find.text('Fuego'), findsNothing);
   });
 
+  testWidgets('abre la tarjeta sin sustituir compartir texto', (tester) async {
+    detailRepository.emitDetail(25, pikachuDetail);
+    await pumpDetail(tester);
+    await tester.tap(find.byTooltip('Tarjeta Pokémon'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tarjeta Pokémon'), findsOneWidget);
+    expect(find.text('Compartir imagen'), findsOneWidget);
+    expect(
+      tester
+          .widget<FilledButton>(
+            find.widgetWithText(FilledButton, 'Compartir imagen'),
+          )
+          .onPressed,
+      isNull,
+    );
+    expect(sharedTexts, isEmpty);
+  });
+
   testWidgets('comparte el Pokémon como texto', (tester) async {
     detailRepository.emitDetail(25, pikachuDetail);
     await pumpDetail(tester);

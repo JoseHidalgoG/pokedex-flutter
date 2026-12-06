@@ -1632,6 +1632,36 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Obtén al menos 2000 puntos en una partida.'**
   String get triviaGoalPoints;
+
+  /// No description provided for @shareCardTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tarjeta Pokémon'**
+  String get shareCardTitle;
+
+  /// No description provided for @shareCardGenerate.
+  ///
+  /// In es, this message translates to:
+  /// **'Generar imagen'**
+  String get shareCardGenerate;
+
+  /// No description provided for @shareCardCaptureError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo generar la imagen.'**
+  String get shareCardCaptureError;
+
+  /// No description provided for @shareCardArtworkPending.
+  ///
+  /// In es, this message translates to:
+  /// **'La ilustración debe estar disponible para generar la tarjeta.'**
+  String get shareCardArtworkPending;
+
+  /// No description provided for @shareCardShare.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir imagen'**
+  String get shareCardShare;
 }
 
 class _AppLocalizationsDelegate
