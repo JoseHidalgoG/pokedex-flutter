@@ -28,6 +28,15 @@ import '../../../favorites/fakes/fake_favorites_repository.dart';
 import '../../fakes/fake_sync_catalog.dart';
 
 void main() {
+  test('columnas del catálogo según el ancho disponible', () {
+    expect(catalogColumnsFor(320), 1);
+    expect(catalogColumnsFor(599), 1);
+    expect(catalogColumnsFor(600), 2);
+    expect(catalogColumnsFor(899), 2);
+    expect(catalogColumnsFor(900), 3);
+    expect(catalogColumnsFor(1200), 3);
+  });
+
   const pikachu = Pokemon(
     id: 25,
     name: 'pikachu',
@@ -320,6 +329,15 @@ void main() {
     await tester.tap(find.byTooltip(catalogL10n(tester).catalogHideSearch));
 
     await tester.pumpAndSettle();
+  }
+
+  Future<void> tapClearFilters(WidgetTester tester) async {
+    final button = find.text(catalogL10n(tester).catalogClearFilters);
+    expect(button, findsOneWidget);
+    await tester.ensureVisible(button);
+    await tester.pump();
+    expect(button.hitTestable(), findsOneWidget);
+    await tester.tap(button);
   }
 
   Future<void> searchFor(WidgetTester tester, String value) async {
@@ -1319,7 +1337,7 @@ void main() {
 
       await searchFor(tester, 'inexistente');
 
-      await tester.tap(find.text(catalogL10n(tester).catalogClearFilters));
+      await tapClearFilters(tester);
 
       await tester.pumpAndSettle();
 
@@ -1352,7 +1370,7 @@ void main() {
       await tester.enterText(find.byType(TextField), 'pikachu');
       await tester.pump(const Duration(milliseconds: 100));
 
-      await tester.tap(find.text(catalogL10n(tester).catalogClearFilters));
+      await tapClearFilters(tester);
 
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pumpAndSettle();
@@ -1378,7 +1396,7 @@ void main() {
       await searchFor(tester, 'inexistente');
       await hideFilters(tester);
 
-      await tester.tap(find.text(catalogL10n(tester).catalogClearFilters));
+      await tapClearFilters(tester);
 
       await tester.pumpAndSettle();
 
@@ -1665,6 +1683,32 @@ void main() {
 
     expect(generationRect.left, greaterThanOrEqualTo(0));
   });
+  testWidgets('los filtros se pueden utilizar en orientación horizontal', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(800, 360);
+    addTearDown(tester.view.reset);
+
+    final requests = <CatalogPageRequest>[];
+    await pumpCatalog(tester, pokemon: testCatalog, pageRequests: requests);
+    await showFilters(tester);
+    expect(tester.takeException(), isNull);
+
+    await tester.ensureVisible(sortDropdown());
+    await tester.pump();
+    expect(sortDropdown().hitTestable(), findsOneWidget);
+    await selectSort(tester, catalogL10n(tester).catalogSortNumberDesc);
+    expect(requests.last.query.sort, CatalogSort.numberDescending);
+
+    await tester.ensureVisible(find.byType(TextField));
+    await tester.pump();
+    await searchFor(tester, 'pikachu');
+    expect(requests.last.query.search, 'pikachu');
+    expect(visiblePokemonIds(tester), [25]);
+    expect(tester.takeException(), isNull);
+  });
+
   group('selección múltiple de filtros', () {
     testWidgets('permite seleccionar múltiples tipos', (tester) async {
       final requests = <CatalogPageRequest>[];
@@ -1868,7 +1912,7 @@ void main() {
         values: {3},
       );
 
-      await tester.tap(find.text(catalogL10n(tester).catalogClearFilters));
+      await tapClearFilters(tester);
 
       await tester.pumpAndSettle();
 
@@ -2331,7 +2375,7 @@ void main() {
         queryRepository: repository,
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text(catalogL10n(tester).catalogClearFilters));
+      await tapClearFilters(tester);
       await tester.pumpAndSettle();
       expect(repository.storedState, CatalogQueryState.initial());
     });
@@ -2967,7 +3011,10 @@ void main() {
 
       expect(catalogScrollableState(), findsNothing);
 
-      await tester.drag(refreshIndicator(), const Offset(0, 500));
+      await tester.dragFrom(
+        tester.getCenter(find.text(l10n.catalogLoading)),
+        const Offset(0, 500),
+      );
 
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
@@ -4038,7 +4085,7 @@ void main() {
 
       expect(find.text(l10n.catalogNoResults), findsOneWidget);
 
-      await tester.tap(find.text(l10n.catalogClearFilters));
+      await tapClearFilters(tester);
 
       await tester.pumpAndSettle();
 

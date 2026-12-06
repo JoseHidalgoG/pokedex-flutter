@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pokedex_flutter/l10n/generated/app_localizations.dart';
 import 'package:pokedex_flutter/features/catalog/domain/entities/pokemon.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/widgets/pokemon_type_chip.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/widgets/pokemon_cached_image.dart';
@@ -19,6 +20,17 @@ class PokemonListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final name = pokemon.name[0].toUpperCase() + pokemon.name.substring(1);
+    final artwork = Hero(
+      tag: pokemonArtworkHeroTag(pokemon.id),
+      child: Semantics(
+        image: true,
+        label: AppLocalizations.of(context)!.pokemonArtworkLabel(name),
+        child: ExcludeSemantics(
+          child: PokemonCachedImage(imageUrl: pokemon.imageUrl, size: 76),
+        ),
+      ),
+    );
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: InkWell(
@@ -26,42 +38,59 @@ class PokemonListItem extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              Hero(
-                tag: pokemonArtworkHeroTag(pokemon.id),
-                child: PokemonCachedImage(imageUrl: pokemon.imageUrl, size: 76),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final identity = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    formattedId,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    pokemon.name[0].toUpperCase() + pokemon.name.substring(1),
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    children: pokemon.typeNames
+                        .take(2)
+                        .map((type) => PokemonTypeChip(typeName: type))
+                        .toList(),
+                  ),
+                ],
+              );
+              final favorite = FavoriteButton(pokemonId: pokemon.id);
+              if (constraints.maxWidth < 280 ||
+                  MediaQuery.textScalerOf(context).scale(16) > 24) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      formattedId,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      pokemon.name[0].toUpperCase() + pokemon.name.substring(1),
-                      style: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(fontWeight: FontWeight.bold),
+                    Row(
+                      children: [
+                        Expanded(child: Center(child: artwork)),
+                        favorite,
+                      ],
                     ),
                     const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 4,
-                      children: pokemon.typeNames
-                          .take(2)
-                          .map((type) => PokemonTypeChip(typeName: type))
-                          .toList(),
-                    ),
+                    identity,
                   ],
-                ),
-              ),
-              FavoriteButton(pokemonId: pokemon.id),
-              const Icon(Icons.chevron_right),
-            ],
+                );
+              }
+              return Row(
+                children: [
+                  artwork,
+                  const SizedBox(width: 12),
+                  Expanded(child: identity),
+                  favorite,
+                  const Icon(Icons.chevron_right),
+                ],
+              );
+            },
           ),
         ),
       ),

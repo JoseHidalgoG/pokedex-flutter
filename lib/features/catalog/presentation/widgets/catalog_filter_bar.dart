@@ -177,6 +177,7 @@ class CatalogFilterBar extends StatelessWidget {
             onChanged: onSearchChanged,
             decoration: InputDecoration(
               hintText: l10n.catalogSearchHint,
+              labelText: l10n.catalogSearchHint,
               prefixIcon: const Icon(Icons.search),
               border: const OutlineInputBorder(),
             ),
@@ -212,6 +213,7 @@ class CatalogFilterBar extends StatelessWidget {
             key: ValueKey(selectedSort),
             initialValue: selectedSort,
             isExpanded: true,
+            itemHeight: null,
             decoration: InputDecoration(
               labelText: l10n.catalogSortBy,
               border: const OutlineInputBorder(),
@@ -235,7 +237,11 @@ class CatalogFilterBar extends StatelessWidget {
           if (selectedTypes.isNotEmpty || selectedGenerations.isNotEmpty) ...[
             const SizedBox(height: 8),
             SizedBox(
-              height: 44,
+              height:
+                  48 +
+                  (MediaQuery.textScalerOf(context).scale(14) - 14)
+                      .clamp(0.0, 100.0)
+                      .toDouble(),
               child: ListView(
                 scrollDirection: Axis.horizontal,
                 children: [

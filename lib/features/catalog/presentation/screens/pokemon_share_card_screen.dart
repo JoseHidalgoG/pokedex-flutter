@@ -101,6 +101,9 @@ class _PokemonShareCardScreenState
                         data: (bytes) => Image.memory(
                           bytes,
                           fit: BoxFit.contain,
+                          semanticLabel: l10n.pokemonArtworkLabel(
+                            widget.detail.pokemon.name,
+                          ),
                           frameBuilder: (context, child, frame, synchronous) {
                             if (frame != null || synchronous) {
                               _report(bytes, true);
