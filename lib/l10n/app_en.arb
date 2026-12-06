@@ -1,13 +1,14 @@
 {
   "@@locale": "en",
+  "appTitle": "Pokedex",
   "favoritesTitle": "Favorites",
   "addToFavorites": "Add to favorites",
   "removeFromFavorites": "Remove from favorites",
   "viewFavorites": "View favorites",
   "noFavoritesTitle": "You don't have any favorites yet",
-  "noFavoritesMessage": "Tap the heart on a Pokémon to add it here.",
-  "favoritePokemonNotFound": "Favorite Pokémon data could not be found.",
-  "favoritePokemonLoadError": "Could not load favorite Pokémon.",
+  "noFavoritesMessage": "Tap the heart on a Pokemon to add it here.",
+  "favoritePokemonNotFound": "Favorite Pokemon data could not be found.",
+  "favoritePokemonLoadError": "Could not load favorite Pokemon.",
   "favoritesLoadError": "Could not retrieve favorites.",
   "favoriteUpdateError": "Could not update favorite",
   "favoriteLoadError": "Error loading favorite",
@@ -23,15 +24,15 @@
   "darkTheme": "Dark",
   "languageChangeError": "Could not change the language",
   "themeChangeError": "Could not change the theme",
-  "catalogSyncOfflineError": "No connection: showing saved Pokémon.",
+  "catalogSyncOfflineError": "No connection: showing saved Pokemon.",
   "catalogSyncError": "Could not sync the catalog. Please try again.",
   "previousPage": "Previous page",
   "nextPage": "Next page",
   "catalogLoading": "Loading catalog",
   "catalogLoadError": "Could not load the catalog",
-  "catalogEmpty": "No Pokémon available",
+  "catalogEmpty": "No Pokemon available",
   "catalogConnectionError": "Check your connection and try again.",
-  "catalogEmptyMessage": "There are no Pokémon saved in the catalog yet.",
+  "catalogEmptyMessage": "There are no Pokemon saved in the catalog yet.",
   "retry": "Retry",
   "catalogSyncing": "Syncing...",
   "syncCatalog": "Sync catalog",
@@ -213,7 +214,7 @@
   "catalogSortNameDesc": "Name (Z-A)",
   "catalogSortStatsAsc": "Base stats (low to high)",
   "catalogSortStatsDesc": "Base stats (high to low)",
-  "catalogNoResults": "No Pokémon found",
+  "catalogNoResults": "No Pokemon found",
   "catalogNoResultsMessage": "Try another search or change the filters.",
   "catalogClearFilters": "Clear filters",
   "catalogShowSearch": "Show search",
@@ -241,7 +242,7 @@
       }
     }
   },
-  "catalogPartialNotice": "Local catalog: {savedCount} of {totalCount} Pokémon; results may be incomplete.",
+  "catalogPartialNotice": "Local catalog: {savedCount} of {totalCount} Pokemon; results may be incomplete.",
   "@catalogPartialNotice": {
     "description": "Partial catalog notice with a known total",
     "placeholders": {
@@ -253,7 +254,7 @@
       }
     }
   },
-  "catalogPartialNoticeUnknownTotal": "Local catalog: {savedCount} Pokémon saved; results may be incomplete.",
+  "catalogPartialNoticeUnknownTotal": "Local catalog: {savedCount} Pokemon saved; results may be incomplete.",
   "@catalogPartialNoticeUnknownTotal": {
     "description": "Partial catalog notice with an unknown total",
     "placeholders": {
@@ -262,8 +263,8 @@
       }
     }
   },
-  "triviaGuess": "Who is that Pokémon?",
-  "triviaIntro": "Identify the Pokémon by its silhouette.",
+  "triviaGuess": "Who's that Pokemon?",
+  "triviaIntro": "Identify the Pokemon by its silhouette.",
   "triviaRules": "10 questions · 15 seconds per question · 2500 maximum points",
   "triviaOnlineReady": "Available online",
   "triviaOfflineReady": "Available offline",
@@ -297,7 +298,7 @@
   "triviaSaveError": "Could not finish saving.",
   "triviaFinished": "Game completed",
   "triviaBack": "Back to Trivia",
-  "triviaSilhouette": "Pokémon silhouette",
+  "triviaSilhouette": "Pokemon silhouette",
   "triviaCorrectCount": "Correct answers",
   "triviaAccuracy": "Accuracy",
   "triviaResponseTime": "Response time",
@@ -360,7 +361,7 @@
   "triviaGoalLightning": "Answer correctly in under three seconds.",
   "triviaGoalTen": "Complete ten games.",
   "triviaGoalPoints": "Earn at least 2000 points in one game.",
-  "shareCardTitle": "Pokémon card",
+  "shareCardTitle": "Pokemon card",
   "shareCardGenerate": "Generate image",
   "shareCardCaptureError": "Could not generate the image.",
   "shareCardArtworkPending": "Artwork must be available to generate the card.",

@@ -117,7 +117,7 @@ void main() {
       () async => candidates(true, 10, 0),
       locale: const Locale('en'),
     );
-    expect(find.text('Who is that Pokémon?'), findsOneWidget);
+    expect(find.text("Who's that Pokemon?"), findsOneWidget);
     expect(find.text('Available online'), findsOneWidget);
   });
 }

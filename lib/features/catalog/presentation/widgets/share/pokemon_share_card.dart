@@ -137,7 +137,7 @@ class PokemonShareCard extends StatelessWidget {
                 ],
                 const SizedBox(height: 12),
                 Text(
-                  'Pokédex Flutter',
+                  l10n.appTitle,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: colors.onSurfaceVariant,

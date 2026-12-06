@@ -99,6 +99,9 @@ class _PokemonDetailScreenState extends ConsumerState<PokemonDetailScreen> {
     final pokemon = detail?.pokemon ?? _selectedForm;
 
     return AnimatedTheme(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : kThemeAnimationDuration,
       data: detailThemeOf(Theme.of(context), pokemon.typeNames),
       child: DefaultTabController(
         length: 5,

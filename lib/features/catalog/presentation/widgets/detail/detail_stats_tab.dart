@@ -72,9 +72,20 @@ class _StatBar extends StatelessWidget {
         height: 10,
         color: colorScheme.surfaceContainerHighest,
         alignment: AlignmentDirectional.centerStart,
-        child: FractionallySizedBox(
-          widthFactor: baseStat.fractionOfMaximum.clamp(0, 1),
-          heightFactor: 1,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween<double>(
+            begin: 0,
+            end: baseStat.fractionOfMaximum.clamp(0.0, 1.0).toDouble(),
+          ),
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+          builder: (context, fraction, child) => FractionallySizedBox(
+            widthFactor: fraction,
+            heightFactor: 1,
+            child: child,
+          ),
           child: ColoredBox(color: colorScheme.primary),
         ),
       ),

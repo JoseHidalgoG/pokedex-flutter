@@ -10,6 +10,9 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get appTitle => 'Pokedex';
+
+  @override
   String get favoritesTitle => 'Favorites';
 
   @override
@@ -25,14 +28,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noFavoritesTitle => 'You don\'t have any favorites yet';
 
   @override
-  String get noFavoritesMessage => 'Tap the heart on a Pokémon to add it here.';
+  String get noFavoritesMessage => 'Tap the heart on a Pokemon to add it here.';
 
   @override
   String get favoritePokemonNotFound =>
-      'Favorite Pokémon data could not be found.';
+      'Favorite Pokemon data could not be found.';
 
   @override
-  String get favoritePokemonLoadError => 'Could not load favorite Pokémon.';
+  String get favoritePokemonLoadError => 'Could not load favorite Pokemon.';
 
   @override
   String get favoritesLoadError => 'Could not retrieve favorites.';
@@ -80,7 +83,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeChangeError => 'Could not change the theme';
 
   @override
-  String get catalogSyncOfflineError => 'No connection: showing saved Pokémon.';
+  String get catalogSyncOfflineError => 'No connection: showing saved Pokemon.';
 
   @override
   String get catalogSyncError =>
@@ -99,14 +102,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogLoadError => 'Could not load the catalog';
 
   @override
-  String get catalogEmpty => 'No Pokémon available';
+  String get catalogEmpty => 'No Pokemon available';
 
   @override
   String get catalogConnectionError => 'Check your connection and try again.';
 
   @override
   String get catalogEmptyMessage =>
-      'There are no Pokémon saved in the catalog yet.';
+      'There are no Pokemon saved in the catalog yet.';
 
   @override
   String get retry => 'Retry';
@@ -627,7 +630,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogSortStatsDesc => 'Base stats (high to low)';
 
   @override
-  String get catalogNoResults => 'No Pokémon found';
+  String get catalogNoResults => 'No Pokemon found';
 
   @override
   String get catalogNoResultsMessage =>
@@ -675,19 +678,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String catalogPartialNotice(int savedCount, int totalCount) {
-    return 'Local catalog: $savedCount of $totalCount Pokémon; results may be incomplete.';
+    return 'Local catalog: $savedCount of $totalCount Pokemon; results may be incomplete.';
   }
 
   @override
   String catalogPartialNoticeUnknownTotal(int savedCount) {
-    return 'Local catalog: $savedCount Pokémon saved; results may be incomplete.';
+    return 'Local catalog: $savedCount Pokemon saved; results may be incomplete.';
   }
 
   @override
-  String get triviaGuess => 'Who is that Pokémon?';
+  String get triviaGuess => 'Who\'s that Pokemon?';
 
   @override
-  String get triviaIntro => 'Identify the Pokémon by its silhouette.';
+  String get triviaIntro => 'Identify the Pokemon by its silhouette.';
 
   @override
   String get triviaRules =>
@@ -772,7 +775,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get triviaBack => 'Back to Trivia';
 
   @override
-  String get triviaSilhouette => 'Pokémon silhouette';
+  String get triviaSilhouette => 'Pokemon silhouette';
 
   @override
   String get triviaCorrectCount => 'Correct answers';
@@ -859,7 +862,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get triviaGoalPoints => 'Earn at least 2000 points in one game.';
 
   @override
-  String get shareCardTitle => 'Pokémon card';
+  String get shareCardTitle => 'Pokemon card';
 
   @override
   String get shareCardGenerate => 'Generate image';
