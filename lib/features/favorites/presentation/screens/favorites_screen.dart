@@ -64,7 +64,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -123,6 +123,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                 onChanged: _onSearchChanged,
                 decoration: InputDecoration(
                   hintText: l10n.catalogSearchHint,
+                  labelText: l10n.catalogSearchHint,
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: _searchController.text.isNotEmpty
                       ? IconButton(
@@ -226,7 +227,7 @@ class _FavoritesEmptyState extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,

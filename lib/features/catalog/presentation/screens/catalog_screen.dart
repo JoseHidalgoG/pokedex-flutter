@@ -20,6 +20,12 @@ import 'package:pokedex_flutter/features/catalog/presentation/providers/catalog_
 import 'package:pokedex_flutter/features/catalog/presentation/widgets/catalog_partial_notice.dart';
 import 'package:flutter/foundation.dart' show setEquals;
 
+int catalogColumnsFor(double width) => width < 600
+    ? 1
+    : width < 900
+    ? 2
+    : 3;
+
 const _maxVisiblePageButtons = 5;
 const _pageButtonSpacing = 6.0;
 
@@ -168,10 +174,13 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                       foregroundColor: page == _currentPage
                           ? Theme.of(context).colorScheme.onPrimary
                           : null,
-                      minimumSize: const Size(40, 40),
+                      minimumSize: const Size(48, 48),
                       padding: EdgeInsets.zero,
                     ),
-                    child: Text('${page + 1}'),
+                    child: Semantics(
+                      selected: page == _currentPage,
+                      child: Text('${page + 1}'),
+                    ),
                   ),
                 ),
               IconButton(
@@ -293,32 +302,46 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
 
     final extraItemCount = showPagination || showCountLoading ? 1 : 0;
 
-    return ListView.builder(
-      key: const ValueKey('catalog-pokemon-list'),
-      controller: _scrollController,
-      physics: const AlwaysScrollableScrollPhysics(),
-      itemCount: pokemonList.length + extraItemCount,
-      itemBuilder: (context, index) {
-        if (index == pokemonList.length) {
-          if (showPagination) {
-            return _buildPagination(totalItems!);
-          }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = catalogColumnsFor(constraints.maxWidth);
+        final rows = (pokemonList.length / columns).ceil();
+        return ListView.builder(
+          key: const ValueKey('catalog-pokemon-list'),
+          controller: _scrollController,
+          physics: const AlwaysScrollableScrollPhysics(),
+          itemCount: rows + extraItemCount,
+          itemBuilder: (context, index) {
+            if (index == rows) {
+              if (showPagination) return _buildPagination(totalItems!);
+              return const Padding(
+                padding: EdgeInsets.all(16),
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
+            Widget item(int position) {
+              final pokemon = pokemonList[position];
+              return PokemonListItem(
+                pokemon: pokemon,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => PokemonDetailScreen(pokemon: pokemon),
+                  ),
+                ),
+              );
+            }
 
-          return const Padding(
-            padding: EdgeInsets.all(16),
-            child: Center(child: CircularProgressIndicator()),
-          );
-        }
-
-        final pokemon = pokemonList[index];
-
-        return PokemonListItem(
-          pokemon: pokemon,
-          onTap: () {
-            Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => PokemonDetailScreen(pokemon: pokemon),
-              ),
+            if (columns == 1) return item(index);
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (var column = 0; column < columns; column++)
+                  Expanded(
+                    child: index * columns + column < pokemonList.length
+                        ? item(index * columns + column)
+                        : const SizedBox.shrink(),
+                  ),
+              ],
             );
           },
         );
@@ -391,7 +414,10 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
 
     if (queryState == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(AppLocalizations.of(context)!.appTitle), centerTitle: true),
+        appBar: AppBar(
+          title: Text(AppLocalizations.of(context)!.appTitle),
+          centerTitle: true,
+        ),
         body: _buildLoading(),
       );
     }
@@ -467,15 +493,21 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         children: [
           const CatalogPartialNotice(),
           if (_showFilters)
-            CatalogFilterBar(
-              searchController: _searchController,
-              selectedTypes: _selectedTypes,
-              selectedGenerations: _selectedGenerations,
-              selectedSort: _selectedSort,
-              onSearchChanged: _onSearchChanged,
-              onTypesChanged: _onTypesChanged,
-              onGenerationsChanged: _onGenerationsChanged,
-              onSortChanged: _onSortChanged,
+            Flexible(
+              flex: 2,
+              fit: FlexFit.loose,
+              child: SingleChildScrollView(
+                child: CatalogFilterBar(
+                  searchController: _searchController,
+                  selectedTypes: _selectedTypes,
+                  selectedGenerations: _selectedGenerations,
+                  selectedSort: _selectedSort,
+                  onSearchChanged: _onSearchChanged,
+                  onTypesChanged: _onTypesChanged,
+                  onGenerationsChanged: _onGenerationsChanged,
+                  onSortChanged: _onSortChanged,
+                ),
+              ),
             ),
           Expanded(
             child: _buildRefreshableContent(

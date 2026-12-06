@@ -31,6 +31,8 @@ class SettingsScreen extends ConsumerWidget {
             child: DropdownButtonFormField<String>(
               key: ValueKey('language-$language'),
               initialValue: language,
+              isExpanded: true,
+              itemHeight: null,
               decoration: const InputDecoration(border: OutlineInputBorder()),
               items: [
                 DropdownMenuItem(
@@ -67,6 +69,8 @@ class SettingsScreen extends ConsumerWidget {
             child: DropdownButtonFormField<String>(
               key: ValueKey('theme-$theme'),
               initialValue: theme,
+              isExpanded: true,
+              itemHeight: null,
               decoration: const InputDecoration(border: OutlineInputBorder()),
               items: [
                 DropdownMenuItem(

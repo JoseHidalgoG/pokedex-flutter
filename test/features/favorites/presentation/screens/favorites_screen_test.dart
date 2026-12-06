@@ -64,6 +64,7 @@ void main() {
     WidgetTester tester, {
     List<Pokemon> pokemon = const [pikachu, bulbasaur],
     Locale locale = const Locale('es'),
+    double textScale = 1,
   }) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -73,6 +74,11 @@ void main() {
         ],
         child: MaterialApp(
           home: const FavoritesScreen(),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
           locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -136,6 +142,22 @@ void main() {
   Finder clearSearchButton() {
     return find.widgetWithIcon(IconButton, Icons.close);
   }
+
+  testWidgets('estado vacío accesible con texto al 200% y poca altura', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(640, 280);
+    addTearDown(tester.view.reset);
+    await pumpFavoritesScreen(tester, textScale: 2);
+    await tester.pumpAndSettle();
+    expect(find.text(favoritesL10n(tester).noFavoritesTitle), findsOneWidget);
+    final message = find.text(favoritesL10n(tester).noFavoritesMessage);
+    await tester.ensureVisible(message);
+    await tester.pumpAndSettle();
+    expect(message.hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('muestra el estado vacío cuando no hay favoritos', (
     tester,

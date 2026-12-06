@@ -85,13 +85,16 @@ class _TriviaGameScreenState extends ConsumerState<TriviaGameScreen> {
     final state = ref.watch(triviaGameProvider);
     final controller = ref.read(triviaGameProvider.notifier);
     Widget message(String text, {VoidCallback? retry}) => Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(text, textAlign: TextAlign.center),
-          if (retry != null)
-            OutlinedButton(onPressed: retry, child: Text(l.retry)),
-        ],
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(text, textAlign: TextAlign.center),
+            if (retry != null)
+              OutlinedButton(onPressed: retry, child: Text(l.retry)),
+          ],
+        ),
       ),
     );
     Widget question(
@@ -104,8 +107,10 @@ class _TriviaGameScreenState extends ConsumerState<TriviaGameScreen> {
     }) => ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          spacing: 12,
+          runSpacing: 4,
           children: [
             Text('$number/${TriviaRules.questionsPerGame}'),
             Text('${l.triviaScore}: $score'),
@@ -152,21 +157,24 @@ class _TriviaGameScreenState extends ConsumerState<TriviaGameScreen> {
               alwaysIncludeSemantics: true,
               child: child,
             ),
-            child: Column(
-              children: [
-                Text(
-                  answer.timedOut
-                      ? l.triviaTimeout
-                      : answer.correct
-                      ? l.triviaCorrect
-                      : l.triviaWrong,
-                  textAlign: TextAlign.center,
-                ),
-                Text(
-                  '${q.pokemon.name} · +${answer.points}',
-                  textAlign: TextAlign.center,
-                ),
-              ],
+            child: Semantics(
+              liveRegion: true,
+              child: Column(
+                children: [
+                  Text(
+                    answer.timedOut
+                        ? l.triviaTimeout
+                        : answer.correct
+                        ? l.triviaCorrect
+                        : l.triviaWrong,
+                    textAlign: TextAlign.center,
+                  ),
+                  Text(
+                    '${q.pokemon.name} · +${answer.points}',
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
             ),
           ),
           FilledButton(
