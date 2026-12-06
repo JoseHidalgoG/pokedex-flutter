@@ -2,7 +2,7 @@
 
 - **Estado:** Aceptado
 - **Fecha:** 2026-11-21
-- **Actualizado:** 2026-11-26, con los reintentos durante una caída del servicio, la pasada interrumpida y la simulación de caída
+- **Actualizado:** 2026-11-26, con los reintentos durante una caída del servicio, la pasada interrumpida y la simulación de caída; 2026-12-04, con un 429 real en el teléfono
 
 ## Contexto
 
@@ -55,9 +55,11 @@ Una sola pieza, `SyncScheduler` en `lib/core/sync/`, decide cuándo corre cada s
 - La pasada completa nunca deja sin llamadas al usuario: se detiene en 60, y lo que el usuario pide puede llegar hasta 80.
 - Cada recurso nuevo (detalle, restauración, tabla de tipos) es otro `SyncJob` con su clave y su prioridad, y recibe reintentos, presupuesto y estado sin código propio.
 - El presupuesto vive en memoria y se reinicia si se cierra la app, mientras que el contador real de PokeAPI sigue corriendo. El margen de 20 llamadas y el manejo de los 429 cubren ese caso.
+- Cada app lleva su propio presupuesto, pero PokeAPI cuenta por IP. Dos dispositivos en la misma red, como el teléfono y el emulador de la demo, pueden llegar juntos al límite aunque ninguno pase de su tope. Por eso el teléfono de la demo usa sus propios datos móviles.
 - Los estados guardados en `sync_metadata` no se restauran al reiniciar: el planificador empieza en `SyncIdle` y los disparadores de arranque vuelven a decidir qué sincronizar. La excepción es `in_progress`, que se informa en consola y se retoma (PA-09).
 - Mientras el servicio no está disponible, la verificación de huellas y la pasada de cada hora se detienen, y no empieza ninguna revalidación nueva. Una caída solo gasta los reintentos de lo que ya estaba en marcha y la salud: una pasada completa fallida gasta 6 llamadas `background` (1 intento y 5 reintentos).
 - Las llamadas simuladas cuentan en el presupuesto de la app, aunque nunca llegan a PokeAPI. Al desactivar la simulación, la pasada forzada que había fallado corre una vez de verdad: en el emulador fueron 2 consultas de salud y 11 lotes. Un ensayo de PA-08 gasta así unas 13 llamadas reales y más de 20 del presupuesto de la app, y tras dos o tres ensayos en la misma hora la pasada completa, con tope 60, puede quedar en pausa.
 - El backoff y el presupuesto se prueban con `fake_async` en pruebas unitarias. En el dispositivo se demuestran con la simulación de caída.
 - En el emulador, el 2026-11-25, con la simulación activa el banner pasó a «Servicio no disponible» 1,5 s después de pulsar el interruptor. Forzar la sincronización hizo 1 intento y 5 reintentos y terminó en `falló tras 5 reintentos (ServerError(503))`, con los mismos conteos en la base antes y después. Al desactivarla, la salud volvió a «En línea» y la pasada que había fallado corrió una vez.
 - También en el emulador, una pasada cortada con `am force-stop` en 100 de 1025 dejó `catalog` en `in_progress` con 100 Pokémon guardados. Al reabrir en modo avión se escribieron las dos líneas de consola y la fila pasó a `pending`. Al quitar el modo avión, la pasada pidió solo los lotes de 100 a 1000 (10 llamadas) y terminó en `idle`, completa, con 1025 Pokémon por defecto.
+- En el teléfono de la demo, el 2026-12-02, PokeAPI respondió un 429 de verdad. Esa hora, el emulador y el teléfono habían gastado entre los dos unas 80 llamadas desde la misma red. La respuesta no traía `Retry-After`, así que la app bloqueó su presupuesto 10 minutos y lo dijo en consola: `[sync] catalog: reintento 1/5 en 600,0 s (RateLimited(retryAfter: null))`. Los detalles que se abrieron en esos minutos quedaron en pausa sin salir a la red (`presupuesto agotado para user hasta …`), y los datos guardados no cambiaron. Al volver a abrir la app unos 45 minutos después, la pasada siguió desde el lote que había fallado (`catalog: se reanuda desde 100 de 1025`).
