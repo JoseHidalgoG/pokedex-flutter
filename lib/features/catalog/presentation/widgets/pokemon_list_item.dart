@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pokedex_flutter/features/catalog/domain/entities/pokemon.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/widgets/pokemon_type_chip.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/widgets/pokemon_cached_image.dart';
+import 'package:pokedex_flutter/features/catalog/presentation/widgets/pokemon_artwork_hero_tag.dart';
 import 'package:pokedex_flutter/features/favorites/presentation/widgets/favorite_button.dart';
 
 class PokemonListItem extends StatelessWidget {
@@ -27,7 +28,10 @@ class PokemonListItem extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              PokemonCachedImage(imageUrl: pokemon.imageUrl, size: 76),
+              Hero(
+                tag: pokemonArtworkHeroTag(pokemon.id),
+                child: PokemonCachedImage(imageUrl: pokemon.imageUrl, size: 76),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
