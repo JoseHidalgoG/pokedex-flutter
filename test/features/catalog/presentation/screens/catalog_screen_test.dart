@@ -16,6 +16,7 @@ import 'package:pokedex_flutter/features/catalog/domain/entities/catalog_query.d
 import 'package:pokedex_flutter/features/catalog/domain/entities/catalog_page_request.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/widgets/catalog_filter_bar.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/widgets/pokemon_list_item.dart';
+import 'package:pokedex_flutter/features/catalog/presentation/widgets/pokemon_artwork_hero_tag.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import 'package:pokedex_flutter/features/catalog/presentation/providers/catalog_query_providers.dart';
@@ -4055,5 +4056,21 @@ void main() {
       expect(sync.calls, 1);
       expect(refreshProgressIndicator(), findsNothing);
     });
+  });
+  testWidgets('la lista utiliza etiquetas Hero distintas por Pokémon', (
+    tester,
+  ) async {
+    await pumpCatalog(tester, pokemon: [pikachu, raichu]);
+    for (final pokemon in [pikachu, raichu]) {
+      final item = find.byWidgetPredicate(
+        (widget) =>
+            widget is PokemonListItem && widget.pokemon.id == pokemon.id,
+      );
+      final hero = tester.widget<Hero>(
+        find.descendant(of: item, matching: find.byType(Hero)),
+      );
+      expect(hero.tag, pokemonArtworkHeroTag(pokemon.id));
+    }
+    expect(tester.takeException(), isNull);
   });
 }

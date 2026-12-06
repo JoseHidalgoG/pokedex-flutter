@@ -1,3 +1,4 @@
+import 'package:pokedex_flutter/features/catalog/presentation/widgets/pokemon_artwork_hero_tag.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -842,6 +843,13 @@ void main() {
 
     expect(clearSearchButton(), findsOneWidget);
     expect(visiblePokemonIds(tester), [25]);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('el favorito tiene la etiqueta Hero del Pokémon', (tester) async {
+    await addFavorites([25]);
+    await pumpFavoritesScreen(tester);
+    final hero = tester.widget<Hero>(find.byType(Hero));
+    expect(hero.tag, pokemonArtworkHeroTag(25));
     expect(tester.takeException(), isNull);
   });
 }

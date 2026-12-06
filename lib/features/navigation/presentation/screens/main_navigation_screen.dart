@@ -33,8 +33,14 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         body: IndexedStack(
           index: _selectedIndex,
           children: [
-            const CatalogScreen(),
-            const FavoritesScreen(),
+            HeroMode(
+              enabled: _selectedIndex == 0,
+              child: const CatalogScreen(),
+            ),
+            HeroMode(
+              enabled: _selectedIndex == 1,
+              child: const FavoritesScreen(),
+            ),
             TriviaHomeScreen(
               active: _selectedIndex == 2,
               onGoCatalog: () => setState(() => _selectedIndex = 0),

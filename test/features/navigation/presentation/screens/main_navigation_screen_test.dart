@@ -13,6 +13,8 @@ import 'package:pokedex_flutter/features/favorites/presentation/providers/favori
 import 'package:pokedex_flutter/features/settings/presentation/providers/settings_providers.dart';
 import 'package:pokedex_flutter/l10n/generated/app_localizations.dart';
 import 'package:pokedex_flutter/features/catalog/presentation/screens/catalog_screen.dart';
+import 'package:pokedex_flutter/features/favorites/presentation/screens/favorites_screen.dart';
+import 'package:pokedex_flutter/features/catalog/presentation/widgets/pokemon_artwork_hero_tag.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import 'package:pokedex_flutter/features/catalog/presentation/providers/catalog_query_providers.dart';
@@ -270,5 +272,43 @@ void main() {
 
     expect(navigationBar.selectedIndex, 0);
     expect(find.text('Pikachu'), findsOneWidget);
+  });
+  testWidgets('habilita Hero solo en la pestaña de lista activa', (
+    tester,
+  ) async {
+    await pumpNavigation(tester);
+
+    bool enabledFor(Type screen) {
+      return tester
+          .widget<HeroMode>(
+            find
+                .ancestor(
+                  of: find.byType(screen, skipOffstage: false),
+                  matching: find.byType(HeroMode, skipOffstage: false),
+                )
+                .first,
+          )
+          .enabled;
+    }
+
+    expect(enabledFor(CatalogScreen), isTrue);
+    expect(enabledFor(FavoritesScreen), isFalse);
+    expect(
+      find.byWidgetPredicate(
+        (widget) => widget is Hero && widget.tag == pokemonArtworkHeroTag(25),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Favoritos'));
+    await tester.pump();
+    expect(enabledFor(CatalogScreen), isFalse);
+    expect(enabledFor(FavoritesScreen), isTrue);
+
+    await tester.tap(find.text('Trivia').first);
+    await tester.pump();
+    expect(enabledFor(CatalogScreen), isFalse);
+    expect(enabledFor(FavoritesScreen), isFalse);
+    expect(tester.takeException(), isNull);
   });
 }
