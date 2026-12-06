@@ -54,8 +54,7 @@ class MainApp extends ConsumerWidget {
     return MaterialApp(
       locale: locale,
       themeMode: themeMode,
-
-      title: 'Pokédex',
+      onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,

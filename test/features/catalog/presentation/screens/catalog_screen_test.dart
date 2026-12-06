@@ -2769,7 +2769,7 @@ void main() {
 
       expect(
         find.text(
-          'Local catalog: 6 of 1025 Pokémon; '
+          'Local catalog: 6 of 1025 Pokemon; '
           'results may be incomplete.',
         ),
         findsOneWidget,

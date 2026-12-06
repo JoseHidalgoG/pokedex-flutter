@@ -98,6 +98,12 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
+  /// Título de la aplicación
+  ///
+  /// In es, this message translates to:
+  /// **'Pókedex'**
+  String get appTitle;
+
   /// No description provided for @favoritesTitle.
   ///
   /// In es, this message translates to:

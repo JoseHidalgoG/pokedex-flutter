@@ -391,7 +391,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
 
     if (queryState == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Pokédex'), centerTitle: true),
+        appBar: AppBar(title: Text(AppLocalizations.of(context)!.appTitle), centerTitle: true),
         body: _buildLoading(),
       );
     }
@@ -436,7 +436,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Pokédex'),
+        title: Text(AppLocalizations.of(context)!.appTitle),
         centerTitle: true,
         actions: [
           IconButton(

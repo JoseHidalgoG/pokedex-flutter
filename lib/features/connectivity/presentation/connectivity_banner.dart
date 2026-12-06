@@ -101,7 +101,7 @@ class ConnectivityBanner extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Pokédex',
+                  l10n.appTitle,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -111,7 +111,11 @@ class ConnectivityBanner extends ConsumerWidget {
 
                 const SizedBox(height: 8),
 
-                Container(
+                AnimatedContainer(
+                  duration: MediaQuery.disableAnimationsOf(context)
+                      ? Duration.zero
+                      : const Duration(milliseconds: 200),
+                  curve: Curves.easeOut,
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,

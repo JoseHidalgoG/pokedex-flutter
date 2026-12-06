@@ -280,7 +280,7 @@ void main() {
     expect(find.text('Favorites'), findsOneWidget);
     expect(find.text("You don't have any favorites yet"), findsOneWidget);
     expect(
-      find.text('Tap the heart on a Pokémon to add it here.'),
+      find.text('Tap the heart on a Pokemon to add it here.'),
       findsOneWidget,
     );
   });

@@ -31,7 +31,20 @@ class TriviaResultScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        Icon(Icons.emoji_events, size: 72, color: theme.colorScheme.primary),
+        TweenAnimationBuilder<double>(
+          tween: Tween<double>(begin: 0.8, end: 1),
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+          builder: (context, scale, child) =>
+              Transform.scale(scale: scale, child: child),
+          child: Icon(
+            Icons.emoji_events,
+            size: 72,
+            color: theme.colorScheme.primary,
+          ),
+        ),
         Text(
           l.triviaFinished,
           textAlign: TextAlign.center,
@@ -79,7 +92,15 @@ class TriviaResultScreen extends StatelessWidget {
           ),
         for (final key in AchievementKey.values.where(result.unlocked.contains))
           ListTile(
-            leading: const Icon(Icons.military_tech),
+            leading: TweenAnimationBuilder<double>(
+              tween: Tween<double>(begin: 0, end: 1),
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 250),
+              builder: (context, opacity, child) =>
+                  Opacity(opacity: opacity, child: child),
+              child: const Icon(Icons.military_tech),
+            ),
             title: Text(triviaAchievementLabel(l, key)),
           ),
         const SizedBox(height: 16),

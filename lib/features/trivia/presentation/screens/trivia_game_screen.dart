@@ -140,17 +140,34 @@ class _TriviaGameScreenState extends ConsumerState<TriviaGameScreen> {
           selectedId: answer?.selectedId,
         ),
         if (answer != null) ...[
-          Text(
-            answer.timedOut
-                ? l.triviaTimeout
-                : answer.correct
-                ? l.triviaCorrect
-                : l.triviaWrong,
-            textAlign: TextAlign.center,
-          ),
-          Text(
-            '${q.pokemon.name} · +${answer.points}',
-            textAlign: TextAlign.center,
+          TweenAnimationBuilder<double>(
+            key: ValueKey('feedback-$ticket'),
+            tween: Tween<double>(begin: 0.0, end: 1.0),
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            builder: (context, opacity, child) => Opacity(
+              opacity: opacity,
+              alwaysIncludeSemantics: true,
+              child: child,
+            ),
+            child: Column(
+              children: [
+                Text(
+                  answer.timedOut
+                      ? l.triviaTimeout
+                      : answer.correct
+                      ? l.triviaCorrect
+                      : l.triviaWrong,
+                  textAlign: TextAlign.center,
+                ),
+                Text(
+                  '${q.pokemon.name} · +${answer.points}',
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
           ),
           FilledButton(
             onPressed: controller.next,

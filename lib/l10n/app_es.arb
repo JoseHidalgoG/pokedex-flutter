@@ -1,5 +1,9 @@
 {
   "@@locale": "es",
+  "appTitle": "Pókedex",
+  "@appTitle": {
+    "description": "Título de la aplicación"
+  },
   "favoritesTitle": "Favoritos",
   "addToFavorites": "Agregar a favoritos",
   "removeFromFavorites": "Quitar de favoritos",

@@ -62,10 +62,18 @@ class _ArtworkState extends ConsumerState<TriviaPokemonArtwork> {
           return Center(
             child: ColoredBox(
               color: Colors.white,
-              child: ColorFiltered(
-                colorFilter: ColorFilter.mode(
-                  widget.revealed ? Colors.transparent : Colors.black,
-                  BlendMode.srcATop,
+              child: TweenAnimationBuilder<double>(
+                tween: Tween<double>(end: widget.revealed ? 0.0 : 1.0),
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 250),
+                curve: Curves.easeOut,
+                builder: (context, opacity, child) => ColorFiltered(
+                  colorFilter: ColorFilter.mode(
+                    Colors.black.withValues(alpha: opacity),
+                    BlendMode.srcATop,
+                  ),
+                  child: child!,
                 ),
                 child: Image(
                   image: provider,

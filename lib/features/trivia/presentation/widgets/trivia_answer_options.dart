@@ -22,12 +22,30 @@ class TriviaAnswerOptions extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 8),
           child: OutlinedButton.icon(
             onPressed: onAnswer == null ? null : () => onAnswer!(option.id),
-            icon: Icon(
-              revealed && option.id == question.pokemon.id
-                  ? Icons.check_circle
-                  : revealed && option.id == selectedId
-                  ? Icons.cancel
-                  : Icons.circle_outlined,
+            icon: TweenAnimationBuilder<double>(
+              key: ValueKey((question.pokemon.id, option.id, revealed)),
+              tween: Tween<double>(
+                begin:
+                    revealed &&
+                        (option.id == question.pokemon.id ||
+                            option.id == selectedId)
+                    ? 0.75
+                    : 1.0,
+                end: 1.0,
+              ),
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 200),
+              curve: Curves.easeOut,
+              builder: (context, scale, child) =>
+                  Transform.scale(scale: scale, child: child),
+              child: Icon(
+                revealed && option.id == question.pokemon.id
+                    ? Icons.check_circle
+                    : revealed && option.id == selectedId
+                    ? Icons.cancel
+                    : Icons.circle_outlined,
+              ),
             ),
             label: Text(option.name),
           ),
